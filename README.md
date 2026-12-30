@@ -27,18 +27,17 @@ hosting must serve the clean form (see below).
   consistent titles, meta, canonicals, schema, internal links). Generated HTML
   is committed in this folder; no build step or dependencies are needed to host it.
 - Checker: `tools/check.py`. Keyword map: `docs/keyword-map.md`.
-- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and four
-  optimized WebP photos in `assets/images/` (hero, tankless water heater,
-  drain camera/sump pump, Highland lake home; ~90-220KB each, lazy-loaded
-  except the hero). Photos are illustrative and labelled as such in the
+- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and eight
+  photos in `assets/images/` as SVG files with embedded WebP (so text-only
+  GitHub pushes deploy images too), lazy-loaded except heroes. Photos are illustrative and labelled as such in the
   footer/disclaimer. No external fonts or requests.
-- Pages (50 indexable + 404): homepage (Highland primary, no duplicate
-  `/plumber-highland-mi`) with hero image, trust bar and a "Why Choose Us"
-  section; `/services` hub + 21 service pages (all linked from homepage,
-  hub, footer and every location page); `/service-areas` hub + 9 location
-  pages (White Lake, Milford, Commerce Township, Hartland, Holly,
-  Waterford, Davisburg, Fenton, Wixom, all linked from homepage, hub and
-  footer); `/resources` hub + 7 guides,
+- Pages (239 indexable + 404): homepage (Highland primary, no duplicate
+  `/plumber-highland-mi`) with hero image, trust bar and a "Why Homeowners
+  Start With This Free Referral Service" section; `/services` hub + 21
+  Highland service pages; `/service-areas` hub + 9 location pages (White
+  Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg,
+  Fenton, Wixom) plus 189 location x service pages at
+  `/service-areas/<town>-mi/<service>`; `/resources` hub + 7 guides,
   `/about`, `/contact`, `/faq`, `/hiring-guide`, `/editorial-policy`,
   `/review-testimonial-policy`, `/privacy-policy`, `/terms`, `/disclaimer`,
   plus `404.html`, `sitemap.xml`, `robots.txt`, `_redirects`.
@@ -98,3 +97,14 @@ While empty, the form does **not** fake success: it tells visitors to call
 - [ ] No fake reviews/ratings/address/licence/hours have been added, keep it
       that way. Schema is Organization + WebSite + WebPage + Service +
       BreadcrumbList + FAQPage (visible FAQs only) + Article for guides.
+
+## Strict content rules (checker-enforced)
+
+- Referral framing only: no copy implying the site performs plumbing work,
+  and no first-person provider voice (no standalone I/we/us/our).
+- Banned everywhere: same day/same-day, discount(s), guarantee(s)/guaranteed,
+  deal(s). "Free" only in free quote, free estimate, free referral service
+  and no cost to call (frost-free is a technical term, exempted in checker).
+- No fake testimonials, reviews or ratings. No em dashes.
+- Every indexable page has a visible FAQ section with matching FAQPage
+  schema, at least 4 H2s, at least 2 H3s, and minimum word counts by type.
