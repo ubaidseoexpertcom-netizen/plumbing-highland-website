@@ -22,8 +22,15 @@ Clean canonical URLs (no .html, no trailing slash). One primary intent per URL.
 | /resources/when-to-replace-water-heater | When Should You Replace a Water Heater? | When Should You Replace a Water Heater? | Pro Plumber |
 | /review-testimonial-policy | Review and testimonial policy | Review & Testimonial Policy | Pro Plumber |
 | /service-areas | Plumbing service areas near Highland, MI | Plumber Service Areas Near Highland, MI | Pro Plumber |
+| /service-areas/commerce-township-mi | Plumber in Commerce Township, MI | Plumber in Commerce Township, MI | Pro Plumber |
+| /service-areas/davisburg-mi | Plumber in Davisburg, MI | Plumber in Davisburg, MI | Pro Plumber |
+| /service-areas/fenton-mi | Plumber in Fenton, MI | Plumber in Fenton, MI | Pro Plumber |
+| /service-areas/hartland-mi | Plumber in Hartland, MI | Plumber in Hartland, MI | Pro Plumber |
+| /service-areas/holly-mi | Plumber in Holly, MI | Plumber in Holly, MI | Pro Plumber |
 | /service-areas/milford-mi | Plumber in Milford, MI | Plumber in Milford, MI | Pro Plumber |
+| /service-areas/waterford-mi | Plumber in Waterford, MI | Plumber in Waterford, MI | Pro Plumber |
 | /service-areas/white-lake-mi | Plumber in White Lake, MI | Plumber in White Lake, MI | Pro Plumber |
+| /service-areas/wixom-mi | Plumber in Wixom, MI | Plumber in Wixom, MI | Pro Plumber |
 | /services | Plumbing services hub — Highland, MI | Plumbing Services in Highland, MI | Pro Plumber |
 | /services/backflow-prevention | Backflow Prevention & Testing — Highland, MI | Backflow Prevention & Testing in Highland, MI | Pro Plumber |
 | /services/burst-pipe-repair | Burst Pipe & Frozen Pipe Repair — Highland, MI | Burst Pipe & Frozen Pipe Repair in Highland, MI | Pro Plumber |

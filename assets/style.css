@@ -30,3 +30,25 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:10px;text-align:left}
 @media(max-width:900px){nav[aria-label='Main navigation']{display:none}.foot-grid{grid-template-columns:1fr 1fr}.lead-form{grid-template-columns:1fr}
 .sticky-call{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60}.sticky-call a{background:var(--orange);color:#fff;text-align:center;padding:15px 8px;font-weight:900;text-decoration:none}.sticky-call a:last-child{background:var(--navy2)}.popup{bottom:76px;left:14px;right:14px;max-width:none}}
+.photo{width:100%;height:auto;display:block;border-radius:var(--radius);object-fit:cover}
+.photo.tall{height:100%;min-height:340px}
+.caption{font-size:.85rem;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero-media img{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);aspect-ratio:1600/760}
+.trust-bar{background:var(--orange);color:#fff;font-weight:800}
+.trust-bar .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding-top:12px;padding-bottom:12px;text-align:center}
+.trust-bar a{color:#fff}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.why-grid{grid-template-columns:1fr 1fr}.why-card{border-top:4px solid var(--orange)}
+.card{transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,37,64,.14)}
+.card-img{margin:-24px -24px 16px}.card-img img{border-radius:16px 16px 0 0;aspect-ratio:16/9}
+.town-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.town-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--orange);border-radius:12px;padding:18px}
+.town-card a{font-weight:900;text-decoration:none;font-size:1.05rem}
+.link-cloud{columns:3;column-gap:28px}.link-cloud li{break-inside:avoid;margin:6px 0}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)!important}
+.page-hero-img{margin-top:26px}.page-hero-img img{aspect-ratio:1600/760;max-height:380px}
+.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
+@media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.link-cloud{columns:2}.foot-grid{grid-template-columns:1fr 1fr}}
+

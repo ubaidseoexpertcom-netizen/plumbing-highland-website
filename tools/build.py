@@ -6,8 +6,59 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://plumbinghighland.com"
 PHONE = "(248) 607-7949"; TEL = "tel:+12486077949"
 DISCLOSURE = "Pro Plumber is a connection service. Independent contractors perform and manage all plumbing work — verify licence, insurance and permit plans before you hire."
-AREAS = ["Highland, MI","White Lake, MI","Milford, MI"]
+AREAS = ["Highland, MI","White Lake, MI","Milford, MI","Commerce Township, MI","Hartland, MI","Holly, MI","Waterford, MI","Davisburg, MI","Fenton, MI","Wixom, MI"]
 PAGES = []  # (path, title, intent)
+
+IMAGES={
+ "hero":("/assets/images/plumber-highland-mi-hero.webp",1600,760,"Plumber repairing kitchen sink plumbing in a Michigan home"),
+ "tankless":("/assets/images/tankless-water-heater-installation-highland-mi.webp",1600,1200,"Tankless water heater installation on a basement wall"),
+ "drain":("/assets/images/drain-camera-inspection-sump-pump-highland-mi.webp",1600,1200,"Drain camera inspection and sump pump equipment in a basement"),
+ "lake":("/assets/images/highland-michigan-lake-home.webp",1600,760,"Lake home in Highland, Michigan at golden hour"),
+}
+def img(key,cls="photo",eager=False,alt=None):
+    src,w,h,defalt=IMAGES[key]
+    load='fetchpriority="high"' if eager else 'loading="lazy"'
+    return '<img class="%s" src="%s" alt="%s" width="%s" height="%s" %s decoding="async">' % (cls,src,esc(alt or defalt),w,h,load)
+SERVICE_IMAGE={
+ "water-heater-repair":"tankless","water-heater-installation":"tankless","tankless-water-heater":"tankless","gas-line-services":"tankless",
+ "drain-cleaning":"drain","camera-inspection":"drain","main-drain-line-repair":"drain","sump-pump":"drain",
+ "well-pump-and-pressure-tank":"lake","water-softener-and-filtration":"lake","water-pressure-problems":"lake",
+ "water-line-repair":"lake","outdoor-and-seasonal-plumbing":"lake","backflow-prevention":"lake",
+}
+def service_image(slug): return SERVICE_IMAGE.get(slug,"hero")
+WHY_POINTS=[
+ ("Highland-focused local knowledge","Wells, septic systems, lake homes, crawl spaces and frozen pipes are everyday Highland plumbing realities \u2014 our guides and hiring checks are written for them."),
+ ("Transparent connection-service model","We say it plainly: independent contractors perform all work. No pretending to be a plumbing company, no invented reviews or ratings."),
+ ("Licence, insurance & permit guidance","We teach you to verify a Michigan licence through LARA, check insurance, and confirm Highland Township permits before anyone starts."),
+ ("One call to talk it through","Call (248) 607-7949, describe the problem and your ZIP code, and check contractor availability for your project."),
+ ("Clear written-scope advice","Scope, materials, timeline, payment schedule and warranty terms in writing \u2014 before work begins, not after."),
+ ("Highland + nearby towns","Highland is our primary focus, with White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom pages linked on this site. Availability varies by contractor."),
+]
+def why_section(compact=False):
+    if compact:
+        pts="".join('<li><strong>%s.</strong> %s</li>' % (esc(t),esc(d)) for t,d in WHY_POINTS[:4])
+        return ('<section class="section why-strip"><div class="wrap narrow"><h2>Why Choose Us</h2>'
+                '<ul class="why-list">%s</ul><p><a href="/#why-choose-us">More reasons homeowners start here</a>'
+                ' \u00b7 Call <a href="%s">%s</a></p></div></section>' % (pts,TEL,PHONE))
+    cards="".join('<div class="card why-card"><h3>%s</h3><p>%s</p></div>' % (esc(t),esc(d)) for t,d in WHY_POINTS)
+    return ('<section class="section alt" id="why-choose-us"><div class="wrap">'
+            '<p class="eyebrow">Why homeowners start here</p><h2>Why Choose Us</h2>'
+            '<div class="split"><div>%s<p class="caption">Photos on this site are illustrative.</p></div>'
+            '<div class="grid why-grid">%s</div></div>'
+            '<div class="cta-row"><a class="btn" href="%s">Call %s</a>'
+            '<a class="btn btn-outline" href="/hiring-guide">Read the hiring guide</a></div>'
+            '<p class="disclosure">%s</p></div></section>'
+            % (img("hero","photo tall"),cards,TEL,PHONE,DISCLOSURE))
+def all_services_links():
+    return '<ul class="link-cloud">' + "".join(
+        '<li><a href="/services/%s">%s</a></li>' % (x["slug"],esc(x["name"])) for x in SERVICES) + '</ul>'
+def all_locations_links(current=None):
+    items=['<li><a href="/">Plumber in Highland, MI</a></li>']
+    for l in LOCATIONS:
+        if l["slug"]==current: continue
+        items.append('<li><a href="/service-areas/%s">Plumber in %s, MI</a></li>' % (l["slug"],esc(l["name"])))
+    return '<ul class="link-cloud">' + "".join(items) + '</ul>'
+
 
 def esc(s): return html.escape(s, quote=True)
 def org():
@@ -37,20 +88,34 @@ def header():
 <a class="btn btn-call" href="{TEL}">Call {PHONE}</a>
 </div></header>'''
 def footer():
-    svc="".join(f'<li><a href="/services/{s}">{n}</a></li>' for s,n in FOOTER_SERVICES)
-    return f'''<footer class="site-footer"><div class="wrap foot-grid">
-<div><p class="foot-brand">Pro Plumber</p><p>{DISCLOSURE}</p><p><a class="foot-phone" href="{TEL}">{PHONE}</a><br>Call to check availability in Highland, MI (48356, 48357) and nearby communities.</p></div>
-<div><h2>Popular services</h2><ul>{svc}</ul></div>
-<div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/service-areas">Service areas</a></li><li><a href="/faq">FAQs</a></li><li><a href="/resources">Resources</a></li></ul></div>
-<div><h2>Trust &amp; policies</h2><ul><li><a href="/hiring-guide">Hiring guide</a></li><li><a href="/editorial-policy">Editorial policy</a></li><li><a href="/review-testimonial-policy">Review &amp; testimonial policy</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>
-</div><div class="wrap foot-base"><p>© 2026 Pro Plumber. A connection service — independent contractors perform all work. Availability varies by contractor and area.</p></div></footer>
-<div class="sticky-call"><a href="{TEL}">Call {PHONE}</a><a href="/contact">Request a callback</a></div>
-<div class="popup" id="call-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title" hidden>
-<button class="popup-close" id="popup-close" aria-label="Close popup">×</button>
-<p class="eyebrow">Plumbing problem in Highland?</p><h2 id="popup-title">Talk through your project</h2>
-<p>Call <a href="{TEL}"><strong>{PHONE}</strong></a> to check availability. {DISCLOSURE}</p>
-<a class="btn" href="{TEL}">Call {PHONE}</a></div>
-<script src="/assets/site.js" defer></script>'''
+    svc_items=['<li><a href="/services/%s">%s</a></li>' % (x["slug"],esc(x["name"])) for x in SERVICES]
+    svc1="".join(svc_items[:11]); svc2="".join(svc_items[11:])
+    locs="".join('<li><a href="/service-areas/%s">Plumber in %s, MI</a></li>' % (l["slug"],esc(l["name"])) for l in LOCATIONS)
+    parts=[]
+    parts.append('<footer class="site-footer"><div class="wrap foot-grid">')
+    parts.append('<div><p class="foot-brand">Pro Plumber</p><p>%s</p>' % DISCLOSURE)
+    parts.append('<p><a class="foot-phone" href="%s">%s</a><br>Call to check availability in Highland, MI (48356, 48357) and nearby communities.</p>' % (TEL,PHONE))
+    parts.append('<p class="microcopy">Photos on this site are illustrative and do not depict specific contractors or jobs.</p></div>')
+    parts.append('<div><h2>All plumbing services</h2><ul>%s</ul></div>' % svc1)
+    parts.append('<div><h2>More services</h2><ul>%s</ul></div>' % svc2)
+    parts.append('<div><h2>Service areas</h2><ul><li><a href="/">Plumber in Highland, MI</a></li>%s<li><a href="/service-areas">All service areas</a></li></ul></div>' % locs)
+    parts.append('<div><h2>Company &amp; trust</h2><ul>'
+      '<li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li>'
+      '<li><a href="/faq">FAQs</a></li><li><a href="/resources">Resources</a></li>'
+      '<li><a href="/hiring-guide">Hiring guide</a></li>'
+      '<li><a href="/editorial-policy">Editorial policy</a></li>'
+      '<li><a href="/review-testimonial-policy">Review &amp; testimonial policy</a></li>'
+      '<li><a href="/privacy-policy">Privacy policy</a></li>'
+      '<li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>')
+    parts.append('</div><div class="wrap foot-base"><p>\u00a9 2026 Pro Plumber. A connection service \u2014 independent contractors perform all work. Availability varies by contractor and area.</p></div></footer>')
+    parts.append('<div class="sticky-call"><a href="%s">Call %s</a><a href="/contact">Request a callback</a></div>' % (TEL,PHONE))
+    parts.append('<div class="popup" id="call-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title" hidden>')
+    parts.append('<button class="popup-close" id="popup-close" aria-label="Close popup">\u00d7</button>')
+    parts.append('<p class="eyebrow">Plumbing problem in Highland?</p><h2 id="popup-title">Talk through your project</h2>')
+    parts.append('<p>Call <a href="%s"><strong>%s</strong></a> to check availability. %s</p>' % (TEL,PHONE,DISCLOSURE))
+    parts.append('<a class="btn" href="%s">Call %s</a></div>' % (TEL,PHONE))
+    parts.append('<script src="/assets/site.js" defer></script>')
+    return "\n".join(parts)
 FOOTER_SERVICES=[("emergency-plumber","Emergency plumber"),("drain-cleaning","Drain cleaning"),("water-heater-repair","Water heater repair"),("burst-pipe-repair","Burst pipe repair"),("sump-pump","Sump pumps"),("well-pump-and-pressure-tank","Well pump & pressure tank"),("leak-detection","Leak detection"),("gas-line-services","Gas line services")]
 def cta(heading="Have a plumbing project in Highland?"):
     return f'''<section class="cta-band"><div class="wrap"><h2>{heading}</h2>
@@ -60,7 +125,7 @@ def faq_html(faqs):
     items="".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q,a in faqs)
     return f'<section class="section"><div class="wrap narrow"><h2>Frequently asked questions</h2>{items}</div></section>'
 def form_html():
-    opts="".join(f"<option>{esc(n)}</option>" for _,n in FOOTER_SERVICES)+"<option>Other plumbing project</option>"
+    opts="".join("<option>%s</option>" % esc(x["name"]) for x in SERVICES)+"<option>Other plumbing project</option>"
     return f'''<form class="lead-form" id="lead-form" novalidate>
 <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -70,7 +135,7 @@ def form_html():
 <p class="full microcopy">By submitting, you agree we may share your details with independent plumbing contractors who may contact you about your project, including by phone or text. Message/data rates may apply. See our <a href="/privacy-policy">privacy policy</a>. {DISCLOSURE}</p>
 <button class="btn full" type="submit">Request a callback</button>
 <p class="full form-status" id="form-status" role="status" aria-live="polite"></p></form>'''
-def page(path,file,title,meta,intent,body,extra=None,faqs=None,crumbs=None,noindex=False,ogtype="website"):
+def page(path,file,title,meta,intent,body,extra=None,faqs=None,crumbs=None,noindex=False,ogtype="website",og_image="hero"):
     canonical=BASE+path
     robots='<meta name="robots" content="noindex,follow">' if noindex else ""
     crumb_html=""
@@ -80,7 +145,7 @@ def page(path,file,title,meta,intent,body,extra=None,faqs=None,crumbs=None,noind
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">{robots}
 <link rel="canonical" href="{canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="{ogtype}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Pro Plumber">
+<meta property="og:type" content="{ogtype}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Pro Plumber"><meta property="og:image" content="{BASE}{IMAGES[og_image][0]}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{schema_graph(path,title,meta,extra,faqs,crumbs)}</script></head>
 <body>{header()}<main id="main">{crumb_html}{body}</main>{footer()}</body></html>'''
@@ -120,6 +185,28 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:10px;text-align:left}
 @media(max-width:900px){nav[aria-label='Main navigation']{display:none}.foot-grid{grid-template-columns:1fr 1fr}.lead-form{grid-template-columns:1fr}
 .sticky-call{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60}.sticky-call a{background:var(--orange);color:#fff;text-align:center;padding:15px 8px;font-weight:900;text-decoration:none}.sticky-call a:last-child{background:var(--navy2)}.popup{bottom:76px;left:14px;right:14px;max-width:none}}
+.photo{width:100%;height:auto;display:block;border-radius:var(--radius);object-fit:cover}
+.photo.tall{height:100%;min-height:340px}
+.caption{font-size:.85rem;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero-media img{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);aspect-ratio:1600/760}
+.trust-bar{background:var(--orange);color:#fff;font-weight:800}
+.trust-bar .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding-top:12px;padding-bottom:12px;text-align:center}
+.trust-bar a{color:#fff}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.why-grid{grid-template-columns:1fr 1fr}.why-card{border-top:4px solid var(--orange)}
+.card{transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,37,64,.14)}
+.card-img{margin:-24px -24px 16px}.card-img img{border-radius:16px 16px 0 0;aspect-ratio:16/9}
+.town-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.town-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--orange);border-radius:12px;padding:18px}
+.town-card a{font-weight:900;text-decoration:none;font-size:1.05rem}
+.link-cloud{columns:3;column-gap:28px}.link-cloud li{break-inside:avoid;margin:6px 0}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)!important}
+.page-hero-img{margin-top:26px}.page-hero-img img{aspect-ratio:1600/760;max-height:380px}
+.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
+@media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.link-cloud{columns:2}.foot-grid{grid-template-columns:1fr 1fr}}
+
 """
 JS=r"""
 // CONFIG: set this to the confirmed lead destination endpoint before launch.
@@ -393,71 +480,94 @@ def service_page(s):
     path=f"/services/{s['slug']}"
     title=f"{s['name']} in Highland, MI | Pro Plumber"
     meta=f"Connect with an independent contractor for {s['name'].lower()} in Highland, MI. Call {PHONE} to check availability. Pro Plumber is a connection service."
-    related="".join(f'<div class="card"><h3><a href="/services/{r}">{BY_SLUG[r]["name"]}</a></h3><p>Related service for Highland homes.</p></div>' for r in s["related"])
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(s["cat"])} · Highland, MI</p>
+    related="".join(f'<div class="card"><div class="card-img">{img(service_image(r))}</div><h3><a href="/services/{r}">{BY_SLUG[r]["name"]}</a></h3><p>Related service for Highland homes.</p></div>' for r in s["related"])
+    ikey=service_image(s["slug"])
+    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(s["cat"])} \u00b7 Highland, MI</p>
 <h1>{esc(s["name"])} in Highland, MI</h1><p>{esc(s["intro"])}</p>
 <div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
+<p class="disclosure">{DISCLOSURE}</p>
+<div class="page-hero-img">{img(ikey,"photo",eager=True,alt=s["name"]+" in Highland, MI")}</div>
+</div></section>
 <section class="section"><div class="wrap narrow">
 <h2>Signs you may need {esc(s["name"].lower())}</h2>{bullets(s["signs"])}
 <h2>Common causes</h2>{bullets(s["causes"])}
 <h2>What an independent contractor may do</h2>{bullets(s["process"])}
 <h2>Options and cost factors</h2><p>{esc(s["options"])}</p>
 <h2>Highland, MI considerations</h2><p>{esc(s["local"])}</p>
-<p>Serving Highland (48356, 48357) and, subject to contractor availability, nearby <a href="/service-areas/white-lake-mi">White Lake</a> and <a href="/service-areas/milford-mi">Milford</a>. See all <a href="/service-areas">service areas</a> and read the <a href="/hiring-guide">hiring guide</a> before you hire.</p>
+<p>Serving Highland (48356, 48357) and, subject to contractor availability, nearby towns. Read the <a href="/hiring-guide">hiring guide</a> before you hire.</p>
+<h2>{esc(s["name"])} in nearby towns</h2>{all_locations_links()}
 </div></section>
-<section class="section alt"><div class="wrap"><h2>Related services</h2><div class="grid">{related}</div></div></section>
+{why_section(compact=True)}
+<section class="section alt"><div class="wrap"><h2>Related services</h2><div class="grid">{related}</div>
+<h2>All plumbing services</h2>{all_services_links()}</div></section>
 {faq_html(s["faqs"])}{cta()}'''
     extra={"@type":"Service","@id":BASE+path+"#service","name":s["name"],"serviceType":s["name"],
       "provider":{"@id":BASE+"/#organization"},
       "areaServed":[{"@type":"City","name":a} for a in AREAS],
       "description":f"Connection service helping Highland, MI homeowners connect with independent contractors who offer {s['name'].lower()}. Independent contractors perform all work."}
-    page(path,f"services/{s['slug']}.html",title,meta,f"{s['name']} — Highland, MI",body,extra=extra,faqs=s["faqs"],
-         crumbs=[("Home","/"),("Services","/services"),(s["name"],path)])
+    page(path,f"services/{s['slug']}.html",title,meta,f"{s['name']} \u2014 Highland, MI",body,extra=extra,faqs=s["faqs"],
+         crumbs=[("Home","/"),("Services","/services"),(s["name"],path)],og_image=ikey)
 def services_hub():
-    cards="".join(f'<div class="card"><p class="eyebrow">{esc(s["cat"])}</p><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["intro"][:150])}…</p></div>' for s in SERVICES)
+    cards="".join(f'<div class="card"><div class="card-img">{img(service_image(s["slug"]),alt=s["name"]+" in Highland, MI")}</div><p class="eyebrow">{esc(s["cat"])}</p><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["intro"][:150])}\u2026</p></div>' for s in SERVICES)
     body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Services</p><h1>Plumbing Services in Highland, MI</h1>
-<p>Connect with independent contractors for the plumbing work Highland homes actually need — from burst pipes and sump pumps to well systems, septic-aware drain care and water heaters. Call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability.</p>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section"><div class="wrap"><div class="grid">{cards}</div></div></section>{cta()}'''
+<p>Connect with independent contractors for the plumbing work Highland homes actually need \u2014 from burst pipes and sump pumps to well systems, septic-aware drain care and water heaters. Call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability.</p>
+<p class="disclosure">{DISCLOSURE}</p>
+<div class="page-hero-img">{img("hero","photo",eager=True)}</div></div></section>
+<section class="section"><div class="wrap"><h2>All 21 plumbing services</h2><div class="grid">{cards}</div>
+<h2>Plumbing services in nearby towns</h2>{all_locations_links()}</div></section>
+{why_section(compact=True)}{cta()}'''
     page("/services","services.html","Plumbing Services in Highland, MI | Pro Plumber",
-      f"Browse plumbing services for Highland, MI homes and connect with an independent contractor. Call {PHONE} to check availability.",
-      "Plumbing services hub — Highland, MI",body,crumbs=[("Home","/"),("Services","/services")])
+      f"Browse all plumbing services for Highland, MI homes and connect with an independent contractor. Call {PHONE} to check availability.",
+      "Plumbing services hub \u2014 Highland, MI",body,crumbs=[("Home","/"),("Services","/services")])
 HOME_FAQS=[("Is Pro Plumber a plumbing company?","No. Pro Plumber is a connection service. Independent contractors perform and manage all work, and you should verify their licence, insurance and permit plan before hiring."),
 ("How do I check a Michigan plumbing licence?","Ask the contractor for their name and licence number, then search the Michigan LARA licence lookup. Our hiring guide walks through the steps."),
 ("Which areas can I ask about?","Highland Township, including ZIP codes 48356 and 48357, plus nearby communities such as White Lake and Milford. Availability varies by contractor — call (248) 607-7949 to check."),
 ("Can I get help with a well or septic issue?","You can ask. Well and septic work involve separate credentials and permits, so confirm the contractor is properly credentialed for that specific work."),
 ("What should I do during a major leak?","Shut off the main water valve, keep clear of wet electrical areas, and call 911 if anyone is in danger. Then call (248) 607-7949 to check contractor availability.")]
 def homepage():
-    cards="".join(f'<div class="card"><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["cat"])}</p></div>' for s in SERVICES[:9])
-    body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Highland, Michigan · 48356 · 48357</p>
+    cards="".join(f'<div class="card"><div class="card-img">{img(service_image(s["slug"]),alt=s["name"]+" in Highland, MI")}</div><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["cat"])}</p></div>' for s in SERVICES)
+    towns='<div class="town-card"><a href="/">Plumber in Highland, MI</a><p>Primary area \u00b7 48356, 48357</p></div>' + "".join(
+        f'<div class="town-card"><a href="/service-areas/{l["slug"]}">Plumber in {esc(l["name"])}, MI</a><p>{esc(l["zips"])}</p></div>' for l in LOCATIONS)
+    body=f'''<section class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">Highland, Michigan \u00b7 48356 \u00b7 48357</p>
 <h1>Find an Independent Local Plumber in Highland, MI</h1>
 <p>From burst pipes in lake cottages to well pumps, septic-aware drain care, sump pumps and water heaters, connect with an independent plumbing contractor serving Highland homes. Call to check availability and talk through your project.</p>
 <div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section"><div class="wrap"><h2>Plumbing services Highland homes ask about</h2>
-<p>Each contractor decides which work they accept. Browse the full list on our <a href="/services">services page</a>.</p>
+<p class="disclosure">{DISCLOSURE}</p></div>
+<div class="hero-media">{img("hero","photo",eager=True)}<p class="caption" style="color:#c7d6e6">Photos are illustrative.</p></div>
+</div></section>
+<div class="trust-bar"><div class="wrap"><span>Highland, MI</span><span>\u00b7 Wells &amp; Septic</span><span>\u00b7 Lake Homes</span><span>\u00b7 Frozen-Pipe Country</span><span>\u00b7 Call <a href="{TEL}">{PHONE}</a></span></div></div>
+<section class="section"><div class="wrap"><h2>All plumbing services Highland homes ask about</h2>
+<p>Each contractor decides which work they accept. Every service below links to its own detailed page.</p>
 <div class="grid">{cards}</div></div></section>
-<section class="section alt"><div class="wrap narrow"><h2>Emergency? Limit the damage first</h2>
+{why_section()}
+<section class="section"><div class="wrap narrow"><h2>Emergency? Limit the damage first</h2>
 <ul><li>Shut off the main water valve if a pipe has burst.</li><li>Keep clear of wet electrical areas; call 911 if anyone is in danger.</li>
 <li>Smell gas? Leave the home, then call your utility or 911.</li><li>Never mix drain-cleaning chemicals.</li>
 <li>Call <a href="{TEL}">{PHONE}</a> to check contractor availability.</li></ul>
-<p><a href="/services/emergency-plumber">Emergency plumber guidance</a> · <a href="/services/burst-pipe-repair">Burst and frozen pipe repair</a></p></div></section>
-<section class="section"><div class="wrap narrow"><h2>Built for Highland homes: lakes, wells and septic systems</h2>
+<p><a href="/services/emergency-plumber">Emergency plumber guidance</a> \u00b7 <a href="/services/burst-pipe-repair">Burst and frozen pipe repair</a></p></div></section>
+<section class="section alt"><div class="wrap"><div class="split">
+<div>{img("lake","photo tall")}<p class="caption">A Highland-area lake home. Photo illustrative.</p></div>
+<div><h2>Built for Highland homes: lakes, wells and septic systems</h2>
 <p>Highland is a rural, lake-heavy township in western Oakland County. Homes range from lakefront cottages and seasonal properties to larger rural lots, and many rely on private wells and septic systems rather than municipal water and sewer. That changes the plumbing: pressure tanks and softeners matter, drain care affects the septic tank, sump pumps fight snowmelt and high water tables, and crawl-space pipes freeze in hard winters.</p>
-<p>Our <a href="/resources">resources</a> and <a href="/hiring-guide">hiring guide</a> are written for that reality — including how to verify a Michigan licence through LARA, check insurance, and confirm permits with Highland Township before work starts.</p></div></section>
-<section class="section alt"><div class="wrap"><h2>How it works</h2><div class="steps">
+<p>Our <a href="/resources">resources</a> and <a href="/hiring-guide">hiring guide</a> are written for that reality \u2014 including how to verify a Michigan licence through LARA, check insurance, and confirm permits with Highland Township before work starts.</p>
+<p><a href="/services/well-pump-and-pressure-tank">Well pump &amp; pressure tank</a> \u00b7 <a href="/services/sump-pump">Sump pumps</a> \u00b7 <a href="/services/water-softener-and-filtration">Water softener &amp; filtration</a> \u00b7 <a href="/resources/septic-safe-drain-care">Septic-safe drain care</a></p>
+</div></div></div></section>
+<section class="section"><div class="wrap"><h2>How it works</h2><div class="steps">
 <div class="step"><h3>1. Describe the project</h3><p>Call <a href="{TEL}">{PHONE}</a> or request a callback. Note the problem, its location and your ZIP code, and mention if you are on a well or septic system.</p></div>
 <div class="step"><h3>2. Speak with a contractor</h3><p>Discuss the work with an available independent contractor, including scope, pricing basis and schedule.</p></div>
 <div class="step"><h3>3. Verify, then decide</h3><p>Check licence, insurance and written scope before agreeing. You stay in control of who you hire.</p></div></div>
 <p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section"><div class="wrap narrow"><h2>Service areas</h2>
-<p>Our focus is <strong>Highland, MI (48356, 48357)</strong>. Subject to contractor availability, you can also ask about <a href="/service-areas/white-lake-mi">White Lake</a>, <a href="/service-areas/milford-mi">Milford</a> and other nearby communities listed on the <a href="/service-areas">service areas page</a>.</p>
-<h2>Request a callback</h2>{form_html()}</div></section>
+<section class="section alt"><div class="wrap"><h2>Service areas near Highland, MI</h2>
+<p>Highland is our primary focus. Each nearby town below has its own page with local plumbing considerations \u2014 availability varies by contractor, so call <a href="{TEL}">{PHONE}</a> to check your ZIP code.</p>
+<div class="town-grid">{towns}</div>
+<p><a href="/service-areas">See all service areas</a></p></div></section>
+<section class="section"><div class="wrap narrow"><h2>Request a callback</h2>{form_html()}</div></section>
 {faq_html(HOME_FAQS)}{cta()}'''
     page("/","index.html","Plumbers in Highland, MI | Pro Plumber",
       f"Connect with an independent plumber in Highland, MI for repairs, drains, water heaters, wells and sump pumps. Call {PHONE} to check availability.",
-      "Plumber in Highland, MI (primary)",body,faqs=HOME_FAQS)
+      "Plumber in Highland, MI (primary)",body,faqs=HOME_FAQS,og_image="hero")
+
 
 LOCATIONS=[
  dict(slug="white-lake-mi",name="White Lake",zips="48383 and 48386",
@@ -472,47 +582,108 @@ LOCATIONS=[
   faqs=[("Which Milford ZIP codes can I ask about?","Milford addresses in 48380 and 48381 can ask about availability. Coverage depends on the independent contractor — call (248) 607-7949 to check."),
         ("Can I get help with an older Milford home's plumbing?","You can ask about repiping, drain camera inspection, water-heater replacement and fixture work. A contractor can assess pipe materials and condition before scoping."),
         ("Who performs the work in Milford?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="commerce-township-mi",name="Commerce Township",zips="48382",image="lake",
+  intro="Commerce Township, east of Highland, is lake country too \u2014 Commerce Lake, Long Lake and a string of smaller lakes ringed by homes that range from updated lakefront houses to older cottages. Call (248) 607-7949 to check whether an independent contractor is available for your Commerce Township project; availability varies by contractor.",
+  local="Many Commerce Township properties near the lakes sit on private wells and septic systems, while other neighbourhoods connect to municipal services, so the first question on any job is which system your home actually uses. Lake-level groundwater keeps sump pumps busy in spring, crawl spaces and additions freeze first in winter, and hard well water wears on water heaters and fixtures. Mention ZIP 48382, your water and sewer/septic setup, and whether the home is seasonal when you call.",
+  problems=["Sump pumps struggling with spring snowmelt and high lake-area water tables","Frozen pipes in crawl spaces and converted cottage additions","Well pressure and pressure-tank problems on private-well properties","Water-heater scale from hard well water","Drain and main-line root intrusion on wooded lake lots"],
+  faqs=[("Which Commerce Township ZIP code can I ask about?","Commerce Township addresses in 48382 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Are Commerce Township homes on well and septic?","Many lake-area properties are, while others use municipal services. Confirm your setup before drain, well or water-heater work so the right contractor and permits are involved."),
+        ("Who performs the work in Commerce Township?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="hartland-mi",name="Hartland",zips="48353",image="hero",
+  intro="Hartland, northwest of Highland in Livingston County, blends a historic village, newer subdivisions and larger rural parcels. Plumbing needs follow that mix: older-home drains and repiping in the village, water heaters and sump pumps in subdivisions, and well and septic systems on rural lots. Call (248) 607-7949 to check contractor availability in Hartland; availability varies by contractor.",
+  local="Rural Hartland properties commonly rely on private wells and septic systems, so pressure tanks, softeners, septic-aware drain care and freeze protection matter. Newer subdivision homes more often need fixture, water-heater and sump-pump work. Permits run through Hartland Township and Livingston County processes rather than Highland's, so ask the contractor who obtains them. Mention ZIP 48353 and your well/septic or municipal setup when you call.",
+  problems=["Well pump cycling and pressure-tank failure on rural properties","Septic-safe drain care and main drain line root problems","Frozen pipes in outbuildings, garages and crawl spaces","Sump pump failure during snowmelt in subdivision basements","Ageing water heaters struggling with hard well water"],
+  faqs=[("Which Hartland ZIP code can I ask about?","Hartland addresses in 48353 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Who issues plumbing permits in Hartland?","Hartland Township and Livingston County processes apply, not Highland Township's. Ask the contractor who pulls permits and schedules inspections."),
+        ("Who performs the work in Hartland?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="holly-mi",name="Holly",zips="48442",image="lake",
+  intro="Holly, north of Highland, pairs a historic downtown and older housing stock with lakes, rural roads and larger lots toward Holly Township's edges. Older pipes, well and septic systems, and freeze-prone additions shape most plumbing calls here. Call (248) 607-7949 to check whether an independent contractor is available for your Holly project; availability varies by contractor.",
+  local="Village homes may have ageing galvanised or mixed-material piping and older drain lines, while outlying Holly properties often run on private wells and septic systems. Winter freezes hit crawl spaces and exterior-wall plumbing, and sump pumps matter in low-lying basements near the lakes and Shiawassee River headwaters. Mention ZIP 48442, home age, and your water/septic setup when you call.",
+  problems=["Repiping and leak repair in older village homes","Frozen and burst pipes in crawl spaces and additions","Well pressure, softener and iron-staining problems","Main drain line roots and recurring backups","Sump pump and battery-backup needs in low basements"],
+  faqs=[("Which Holly ZIP code can I ask about?","Holly addresses in 48442 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Can I get help with an older Holly home's pipes?","You can ask about leak detection, pipe repair and repiping. A contractor can assess pipe materials before scoping the work."),
+        ("Who performs the work in Holly?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="waterford-mi",name="Waterford",zips="48327, 48328 and 48329",image="hero",
+  intro="Waterford Township, southeast of Highland, is one of Oakland County's lake-rich communities, with dense neighbourhoods around its many lakes alongside more suburban streets. That density means plenty of water-heater, drain, fixture and sump-pump work \u2014 and plenty of older lake-home plumbing. Call (248) 607-7949 to check contractor availability in Waterford; availability varies by contractor.",
+  local="Waterford homes range from lakefront cottages to post-war subdivisions. Some properties use municipal water and sewer while others, particularly older lake homes, may still rely on wells or septic systems, so confirm your setup before work is scoped. High water tables keep sump pumps and battery backups relevant, and hard water affects heaters and fixtures where wells are in use. Mention your ZIP code (48327, 48328 or 48329) when you call.",
+  problems=["Sump pump failure and basement water during heavy rain","Water-heater replacement in older lake and subdivision homes","Drain cleaning and camera inspection for recurring backups","Fixture, toilet and faucet repairs worn by hard water","Frozen pipes in seasonal and lakefront properties"],
+  faqs=[("Which Waterford ZIP codes can I ask about?","Waterford addresses in 48327, 48328 and 48329 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Is Waterford on municipal water and sewer?","It varies by property. Confirm whether your home uses municipal services or a well/septic system before drain or water-line work is scoped."),
+        ("Who performs the work in Waterford?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="davisburg-mi",name="Davisburg",zips="48350",image="lake",
+  intro="Davisburg, in Springfield Township northeast of Highland, is a small community of rural lots, lakes and older homes along the Dixie Highway corridor. Private wells, septic systems and freeze-prone plumbing are the local norm. Call (248) 607-7949 to check whether an independent contractor is available for your Davisburg project; availability varies by contractor.",
+  local="Davisburg properties commonly depend on well pumps, pressure tanks and septic systems, so pressure problems, softener needs and septic-aware drain care come up often. Larger lots mean longer water and drain runs, more trees over lines, and outbuildings with plumbing that freezes first. Mention ZIP 48350, your well/septic setup and whether the property is seasonal when you call.",
+  problems=["Well pump and pressure-tank diagnosis on rural lots","Frozen pipes in outbuildings, garages and crawl spaces","Main drain line roots on wooded properties","Water softener and iron-filtration needs","Sump pump backup for spring snowmelt"],
+  faqs=[("Which Davisburg ZIP code can I ask about?","Davisburg addresses in 48350 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Are Davisburg homes usually on well and septic?","Many rural Davisburg properties are. Confirm your system type so well, septic and permit requirements are handled by properly credentialed contractors."),
+        ("Who performs the work in Davisburg?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="fenton-mi",name="Fenton",zips="48430",image="hero",
+  intro="Fenton, northwest of Highland across the county line, combines a lively downtown, lake neighbourhoods around Lake Fenton and Long Lake, and rural properties toward its edges. Plumbing work spans older-home repairs, lake-home winterising, and well and septic systems outside the city core. Call (248) 607-7949 to check contractor availability in Fenton; availability varies by contractor.",
+  local="City properties may connect to municipal water and sewer, while lake and rural Fenton homes often use private wells and septic systems \u2014 confirm which applies before scoping drain, water-line or treatment work. Seasonal lake homes need freeze protection and careful spring start-ups, and hard well water shortens water-heater and fixture life. Mention ZIP 48430 and your system setup when you call.",
+  problems=["Winterising and spring start-up of lake homes","Water-heater and tankless problems from hard well water","Drain and main-line backups in older neighbourhoods","Sump pump and battery-backup installation","Outdoor plumbing and frost-free hose bibs"],
+  faqs=[("Which Fenton ZIP code can I ask about?","Fenton addresses in 48430 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Is Fenton on municipal services or well/septic?","Both exist depending on the property. Confirm your setup so permits, credentials and drain/septic distinctions are handled correctly."),
+        ("Who performs the work in Fenton?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+ dict(slug="wixom-mi",name="Wixom",zips="48393",image="lake",
+  intro="Wixom, south of Highland, is a more suburban community with established subdivisions, some lake properties and a mix of residential and light-commercial buildings. Most plumbing calls here involve water heaters, drains, fixtures, sump pumps and pressure problems in subdivision homes. Call (248) 607-7949 to check contractor availability in Wixom; availability varies by contractor.",
+  local="Many Wixom homes connect to municipal water and sewer, while some properties toward the edges may still use wells or septic systems, so confirm your setup before work is scoped. Basement sump pumps, ageing water heaters, garbage disposals and fixture repairs are common, and backflow testing applies where irrigation systems are installed. Mention ZIP 48393 and whether the job is residential or a small commercial property when you call.",
+  problems=["Water-heater repair and replacement in subdivision homes","Sump pump failure and battery-backup upgrades","Drain cleaning for kitchen and main-line clogs","Backflow testing for irrigation systems","Faucet, toilet and shower repairs and remodel fixtures"],
+  faqs=[("Which Wixom ZIP code can I ask about?","Wixom addresses in 48393 can ask about availability. Coverage depends on the independent contractor \u2014 call (248) 607-7949 to check."),
+        ("Can I ask about a small commercial property in Wixom?","You can ask. Commercial coverage depends on the contractor, so describe the property and job when you call."),
+        ("Who performs the work in Wixom?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
 ]
+
 def location_page(loc):
     path=f"/service-areas/{loc['slug']}"
-    svc="".join(f'<div class="card"><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["cat"])}</p></div>' for s in SERVICES[:6])
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Service area · {esc(loc["zips"])}</p>
+    ikey=loc.get("image","lake")
+    problems=loc.get("problems",["Frozen and burst pipes in crawl spaces and seasonal spaces","Well pressure and pressure-tank problems","Sump pump failure during snowmelt and heavy rain","Drain and main-line backups, including root intrusion","Water-heater problems from hard well water"])
+    svc_cards="".join(f'<div class="card"><div class="card-img">{img(service_image(x["slug"]),alt=x["name"]+" in "+loc["name"]+", MI")}</div><h3><a href="/services/{x["slug"]}">{esc(x["name"])}</a></h3><p>{esc(x["cat"])}</p></div>' for x in SERVICES)
+    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Service area \u00b7 {esc(loc["zips"])}</p>
 <h1>Plumber in {esc(loc["name"])}, MI</h1><p>{esc(loc["intro"])}</p>
 <div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
+<p class="disclosure">{DISCLOSURE}</p>
+<div class="page-hero-img">{img(ikey,"photo",eager=True,alt="Homes near "+loc["name"]+", Michigan")}</div>
+</div></section>
 <section class="section"><div class="wrap narrow"><h2>Plumbing in {esc(loc["name"])}: local considerations</h2><p>{esc(loc["local"])}</p>
-<p>Before hiring anyone, read our <a href="/hiring-guide">hiring guide</a> on verifying Michigan licences, insurance and permits. Highland remains our primary focus — see the <a href="/">Highland homepage</a> and all <a href="/service-areas">service areas</a>.</p></div></section>
-<section class="section alt"><div class="wrap"><h2>Services you can ask about in {esc(loc["name"])}</h2><div class="grid">{svc}</div>
-<p><a href="/services">See all plumbing services</a></p></div></section>
+<h2>Common plumbing problems in {esc(loc["name"])}</h2>{bullets(problems)}
+<p>Before hiring anyone, read our <a href="/hiring-guide">hiring guide</a> on verifying Michigan licences, insurance and permits. Highland remains our primary focus \u2014 see the <a href="/">Highland homepage</a> and all <a href="/service-areas">service areas</a>. Availability in {esc(loc["name"])} varies by contractor; call <a href="{TEL}">{PHONE}</a> to check your ZIP code.</p></div></section>
+{why_section(compact=True)}
+<section class="section alt"><div class="wrap"><h2>All plumbing services you can ask about in {esc(loc["name"])}</h2>
+<div class="grid">{svc_cards}</div>
+<h2>Other service areas</h2>{all_locations_links(current=loc["slug"])}</div></section>
 {faq_html(loc["faqs"])}{cta(f"Have a plumbing project in {loc['name']}?")}'''
     page(path,f"service-areas/{loc['slug']}.html",f"Plumber in {loc['name']}, MI | Pro Plumber",
       f"Connect with an independent plumber in {loc['name']}, MI ({loc['zips']}). Call {PHONE} to check availability. Pro Plumber is a connection service.",
       f"Plumber in {loc['name']}, MI",body,faqs=loc["faqs"],
-      crumbs=[("Home","/"),("Service Areas","/service-areas"),(loc["name"]+", MI",path)])
+      crumbs=[("Home","/"),("Service Areas","/service-areas"),(loc["name"]+", MI",path)],og_image=ikey)
 def areas_hub():
     faqs=[("What is your primary service area?","Highland Township, Michigan, including ZIP codes 48356 and 48357."),
           ("Do you guarantee a contractor in nearby towns?","No. Coverage depends on each independent contractor. Call (248) 607-7949 to check availability for your ZIP code."),
           ("What local details should I mention?","Whether you are on a private well or municipal water, septic or sewer, your foundation type, and whether the property is seasonal or lakefront.")]
+    towns='<div class="town-card"><a href="/">Plumber in Highland, MI</a><p>Primary area \u00b7 48356, 48357</p></div>' + "".join(
+        f'<div class="town-card"><a href="/service-areas/{l["slug"]}">Plumber in {esc(l["name"])}, MI</a><p>{esc(l["zips"])}</p></div>' for l in LOCATIONS)
     body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Service areas</p><h1>Plumber Service Areas Near Highland, MI</h1>
-<p>Our focus is Highland, MI. Some independent contractors also serve nearby communities — call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability for your ZIP code.</p>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section"><div class="wrap narrow">
-<h2>Highland Township — primary area</h2>
-<p>Highland is a charter township in western Oakland County, including ZIP codes <strong>48356</strong> and <strong>48357</strong>, and communities such as Highland, East Highland, West Highland, Clyde and Hickory Ridge. Many homes rely on private wells and septic systems, and lakefront and seasonal properties are common. Start on the <a href="/">Highland homepage</a>.</p>
-<h2>Nearby communities with dedicated pages</h2>
-<ul><li><a href="/service-areas/white-lake-mi">White Lake, MI</a> — 48383, 48386</li>
-<li><a href="/service-areas/milford-mi">Milford, MI</a> — 48380, 48381</li></ul>
-<h2>Ask about availability</h2>
-<p>You can also ask about Commerce Township (48382), Hartland (48353), Holly (48442), Waterford (48327–48329), Davisburg, Fenton and Wixom. We do not publish dedicated pages for these communities until contractor coverage is confirmed, and availability varies by contractor.</p>
+<p>Our focus is Highland, MI. Independent contractors may also serve the nearby communities below \u2014 call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability for your ZIP code.</p>
+<p class="disclosure">{DISCLOSURE}</p>
+<div class="page-hero-img">{img("lake","photo",eager=True)}</div></div></section>
+<section class="section"><div class="wrap">
+<h2>Highland Township \u2014 primary area</h2>
+<p class="narrow">Highland is a charter township in western Oakland County, including ZIP codes <strong>48356</strong> and <strong>48357</strong>, and communities such as Highland, East Highland, West Highland, Clyde and Hickory Ridge. Many homes rely on private wells and septic systems, and lakefront and seasonal properties are common. Start on the <a href="/">Highland homepage</a>.</p>
+<h2>Nearby communities</h2>
+<p>Each town has its own page with local plumbing considerations. Availability varies by contractor.</p>
+<div class="town-grid">{towns}</div>
+<div class="narrow" style="margin-top:36px">
 <h2>Local details worth mentioning</h2>
 <ul><li>Private well or municipal water</li><li>Septic system or sewer connection</li><li>Basement, crawl space or slab foundation</li><li>Seasonal or lakefront property</li></ul>
+<h2>All plumbing services</h2>{all_services_links()}
 <h2>Local contacts</h2>
 <ul><li>Building permits: <a href="https://www.highlandtwp.net" rel="noopener">Highland Township</a>, 205 N. John Street, (248) 887-3791, extension 8.</li>
 <li>Septic permits: <a href="https://www.oakgov.com" rel="noopener">Oakland County Health Division</a>, 248-858-1280.</li></ul>
-</div></section>{faq_html(faqs)}{cta()}'''
+</div></div></section>
+{why_section(compact=True)}{faq_html(faqs)}{cta()}'''
     page("/service-areas","service-areas.html","Plumber Service Areas Near Highland, MI | Pro Plumber",
-      f"Highland, MI is our primary area (48356, 48357), with White Lake and Milford nearby. Call {PHONE} to check contractor availability.",
-      "Plumbing service areas near Highland, MI",body,faqs=faqs,crumbs=[("Home","/"),("Service Areas","/service-areas")])
+      f"Highland, MI is our primary area (48356, 48357), with White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom nearby. Call {PHONE} to check contractor availability.",
+      "Plumbing service areas near Highland, MI",body,faqs=faqs,crumbs=[("Home","/"),("Service Areas","/service-areas")],og_image="lake")
 GUIDES=[
  ("prevent-frozen-pipes-michigan","How to Prevent Frozen Pipes in Michigan Homes","Frozen pipe prevention for Michigan lake cottages, crawl spaces and seasonal homes — before a burst pipe floods the house.",
   ["Frozen pipes are a defining winter risk in Highland, where lake cottages, crawl spaces, garages and exterior-wall plumbing sit closer to the cold than in a typical subdivision home. Water expanding as it freezes can split a pipe, and the flood often arrives at thaw, when nobody is watching.",
@@ -573,7 +744,7 @@ def guide_page(g):
       "publisher":{"@id":BASE+"/#organization"},"datePublished":"2026-12-30","dateModified":"2026-12-30",
       "mainEntityOfPage":{"@id":BASE+path+"#webpage"}}
     page(path,f"resources/{slug}.html",f"{title} | Pro Plumber",meta,title,body,extra=extra,ogtype="article",
-         crumbs=[("Home","/"),("Resources","/resources"),(title,path)])
+         crumbs=[("Home","/"),("Resources","/resources"),(title,path)],og_image="lake")
 def resources_hub():
     cards="".join(f'<div class="card"><h3><a href="/resources/{g[0]}">{esc(g[1])}</a></h3><p>{esc(g[2])}</p></div>' for g in GUIDES)
     body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Resources</p><h1>Plumbing Resources for Highland, MI Homeowners</h1>
@@ -684,6 +855,7 @@ def static_pages():
        ("Independent contractors","Independent contractors perform and manage all work. Pro Plumber does not warrant their licensing, insurance, pricing or workmanship; verify each before hiring."),
        ("Safety","If you smell gas, leave the home and call your utility or 911. For flooding near electrical equipment or any danger to people, call 911. Call MISS DIG 811 before digging."),
        ("External links","Links to official sources such as LARA, Highland Township and Oakland County are provided for convenience; those bodies control their own content and requirements."),
+       ("Illustrative photos","Photos on this site are illustrative and do not depict specific contractors, employees, vehicles or completed jobs."),
        ("No invented credentials","We do not claim licences, reviews, ratings or business history we cannot substantiate. If anything on this site appears to do so, contact us so we can correct it.")],crumb_name="Disclaimer")
 def not_found():
     body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">404</p><h1>Page Not Found</h1>

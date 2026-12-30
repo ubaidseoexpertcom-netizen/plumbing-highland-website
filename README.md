@@ -5,8 +5,8 @@ Rank-and-rent / lead-generation **connection service**: independent contractors
 perform all work. Phone **(248) 607-7949** appears in the header, hero/CTAs,
 footer, sticky mobile call bar and a delayed dismissible popup (once per session).
 
-**Status: built locally, NOT deployed, NOT pushed.** Deploy only after the
-publish checklist below is complete.
+**Status: built locally, NOT deployed.** Deploy only after the publish
+checklist below is complete.
 
 ## Preview locally
 
@@ -27,11 +27,18 @@ hosting must serve the clean form (see below).
   consistent titles, meta, canonicals, schema, internal links). Generated HTML
   is committed in this folder; no build step or dependencies are needed to host it.
 - Checker: `tools/check.py`. Keyword map: `docs/keyword-map.md`.
-- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg` (inline SVG only,
-  no external fonts/images/requests).
-- Pages: homepage (Highland primary — no duplicate `/plumber-highland-mi`),
-  `/services` hub + 21 service pages, `/service-areas` hub +
-  White Lake/Milford location pages, `/resources` hub + 7 guides,
+- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and four
+  optimized WebP photos in `assets/images/` (hero, tankless water heater,
+  drain camera/sump pump, Highland lake home; ~90-220KB each, lazy-loaded
+  except the hero). Photos are illustrative and labelled as such in the
+  footer/disclaimer. No external fonts or requests.
+- Pages (50 indexable + 404): homepage (Highland primary — no duplicate
+  `/plumber-highland-mi`) with hero image, trust bar and a "Why Choose Us"
+  section; `/services` hub + 21 service pages (all linked from homepage,
+  hub, footer and every location page); `/service-areas` hub + 9 location
+  pages (White Lake, Milford, Commerce Township, Hartland, Holly,
+  Waterford, Davisburg, Fenton, Wixom — all linked from homepage, hub and
+  footer); `/resources` hub + 7 guides,
   `/about`, `/contact`, `/faq`, `/hiring-guide`, `/editorial-policy`,
   `/review-testimonial-policy`, `/privacy-policy`, `/terms`, `/disclaimer`,
   plus `404.html`, `sitemap.xml`, `robots.txt`, `_redirects`.
@@ -66,17 +73,15 @@ While empty, the form does **not** fake success: it tells visitors to call
 
 ## Publish checklist
 
-- [ ] User creates a private GitHub repo (suggested `plumbing-highland-website`)
-      and adds it to the Muse GitHub App repository selection, so Muse can push.
-      (The connector cannot create repositories — 403.)
 - [ ] Confirm lead destination and set `LEAD_FORM_ENDPOINT`; test submission end-to-end.
 - [ ] Confirm who answers (248) 607-7949, answering hours, and whether any
       emergency/after-hours claim can be made. Site currently says only
       "call to check availability" — no 24/7 claim anywhere.
-- [ ] Confirm service-partner coverage per service and town before publishing
-      location pages; Commerce Township, Hartland, Holly, Waterford, Davisburg,
-      Fenton and Wixom are listed as "ask about availability" only — do not add
-      pages for them until coverage is confirmed.
+- [ ] Confirm service-partner coverage per service and town before deploy.
+      Location pages for Commerce Township, Hartland, Holly, Waterford,
+      Davisburg, Fenton and Wixom were added per user request (2026-12-30)
+      with "availability varies by contractor" wording — partner coverage
+      for each town must still be confirmed before publishing/deploying.
 - [ ] Confirm specialist coverage/credentials: gas, well pump/drilling, septic,
       backflow testing, excavation/trenchless.
 - [ ] Verify septic/sewer and well facts against official sources (Highland
