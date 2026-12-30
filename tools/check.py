@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify generated site: links, titles/meta/canonical/H1, phone, JSON-LD, sitemap, forbidden claims."""
-import json, re, pathlib, sys
+import json, re, pathlib, sys, html as htmlmod, statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://plumbinghighland.com"
 PHONE = "(248) 607-7949"
@@ -22,6 +22,19 @@ SERVICE_SLUGS = ["emergency-plumber","burst-pipe-repair","drain-cleaning","camer
 LOCATION_SLUGS = ["white-lake-mi","milford-mi","commerce-township-mi","hartland-mi","holly-mi",
  "waterford-mi","davisburg-mi","fenton-mi","wixom-mi"]
 titles, metas, canonicals = {}, {}, {}
+word_counts = {}
+BANNED = re.compile(r"\b(same[- ]day|discounts?|guarantee[ds]?|deals?)\b", re.I)
+PRONOUN = re.compile(r"\b(we|us|our|ours|we're|let's|i)\b", re.I)
+FREE_OK = re.compile(r"\b(free quote|free estimate|free referral service|no cost to call|frost-free)\b", re.I)
+def visible_text(text):
+    title_m = re.search(r"<title>(.*?)</title>", text, re.S|re.I)
+    meta_m = re.search(r'name="description" content="(.*?)"', text)
+    ld = " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S))
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", text, flags=re.S)
+    alts = " ".join(re.findall(r'alt="([^"]*)"', body))
+    plain = htmlmod.unescape(re.sub(r"<[^>]+>", " ", body))
+    head = (title_m.group(1) if title_m else "") + " " + (meta_m.group(1) if meta_m else "")
+    return head + " " + plain + " " + alts, ld, len(plain.split())
 indexable = []
 for f in html_files:
     rel = f.relative_to(ROOT).as_posix()
@@ -70,7 +83,8 @@ for f in html_files:
     if rel.startswith("services/") or rel.startswith("service-areas/"):
         if "<img" not in text: errors.append(f"{rel}: service/location page has no image")
     if rel == "index.html":
-        if "Why Choose Us" not in text: errors.append("homepage: Why Choose Us section missing")
+        if "Why Homeowners Start With This Free Referral Service" not in text: errors.append("homepage: referral-service section missing")
+        if "why choose us" in text.lower(): errors.append("homepage: old Why Choose Us heading present")
         if "plumber-highland-mi-hero.svg" not in text: errors.append("homepage: hero image missing")
         if "highland-michigan-lake-home.svg" not in text: errors.append("homepage: lake image missing")
     # footer on every page links all services + locations
@@ -82,6 +96,50 @@ for f in html_files:
     for bad in ["24/7", "24-hour emergency service guaranteed", "our licensed plumbers", "aggregateRating".lower(),
                 "★★★★★", "years in business", "licensed and insured plumbers"]:
         if bad in low: errors.append(f"{rel}: forbidden claim found: {bad}")
+    vis, ld_text, wc = visible_text(text)
+    word_counts[rel] = wc
+    for m in BANNED.finditer(vis + " " + ld_text):
+        errors.append(f"{rel}: banned phrase found: {m.group(0)}")
+    for m in PRONOUN.finditer(vis):
+        errors.append(f"{rel}: first-person pronoun found: {m.group(0)}")
+    for m in PRONOUN.finditer(ld_text):
+        errors.append(f"{rel}: first-person pronoun in JSON-LD: {m.group(0)}")
+    free_scan = FREE_OK.sub("", vis + " " + ld_text)
+    for m in re.finditer(r"\bfree\b", free_scan, re.I):
+        errors.append(f"{rel}: disallowed free claim near: {free_scan[max(0,m.start()-40):m.start()+40]!r}")
+    # FAQ section + FAQPage schema with matching Q&A count (every page incl. 404)
+    faq_items = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", text, re.S)
+    if "frequently asked questions" not in vis.lower():
+        errors.append(f"{rel}: FAQ section heading missing")
+    if len(faq_items) < 4:
+        errors.append(f"{rel}: only {len(faq_items)} visible FAQs (minimum 4)")
+    schema_qs = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+        try: data = json.loads(block)
+        except Exception: continue
+        for node in data.get("@graph", []):
+            if node.get("@type") == "FAQPage":
+                schema_qs = [(q.get("name",""), q.get("acceptedAnswer",{}).get("text","")) for q in node.get("mainEntity", [])]
+    if not schema_qs:
+        errors.append(f"{rel}: FAQPage schema missing")
+    elif len(schema_qs) != len(faq_items):
+        errors.append(f"{rel}: FAQ schema count {len(schema_qs)} != visible FAQ count {len(faq_items)}")
+    else:
+        vis_qs = [(htmlmod.unescape(q).strip(), htmlmod.unescape(a).strip()) for q, a in faq_items]
+        if vis_qs != [(q.strip(), a.strip()) for q, a in schema_qs]:
+            errors.append(f"{rel}: FAQ schema Q&A does not match visible FAQ text")
+    h2n = len(re.findall(r"<h2[\s>]", text)); h3n = len(re.findall(r"<h3[\s>]", text))
+    if 'name="robots" content="noindex' not in text:
+        if h2n < 4: errors.append(f"{rel}: only {h2n} H2s (minimum 4)")
+        if h3n < 2: errors.append(f"{rel}: only {h3n} H3s (minimum 2)")
+        # minimum visible word counts by page type
+        if rel == "index.html": minimum = 1500
+        elif rel.startswith("services/") or re.match(r"service-areas/[^/]+/[^/]+\.html", rel): minimum = 900
+        elif re.match(r"service-areas/[^/]+\.html", rel): minimum = 900
+        elif rel.startswith("resources/"): minimum = 800
+        elif rel in ("services.html", "service-areas.html", "resources.html"): minimum = 700
+        else: minimum = 500
+        if wc < minimum: errors.append(f"{rel}: {wc} visible words (minimum {minimum})")
     if 'name="robots" content="noindex' not in text:
         indexable.append(canon)
 
@@ -93,6 +151,31 @@ for canon in indexable:
     linked = any(f'href="{path}"' in t for r, t in all_text.items()
                  if not canon.endswith(r.replace(".html", "")))
     if not linked: errors.append(f"orphan page (no inbound internal link): {path}")
+# location x service combo pages: count, files, town-page linking
+combo_count = 0
+for town in LOCATION_SLUGS:
+    town_text = all_text.get(f"service-areas/{town}.html", "")
+    for slug in SERVICE_SLUGS:
+        combo_count += 1
+        rel = f"service-areas/{town}/{slug}.html"
+        if rel not in all_text: errors.append(f"combo page missing: {rel}")
+        if f'href="/service-areas/{town}/{slug}"' not in town_text:
+            errors.append(f"town page {town} does not link combo {slug}")
+        svc_text = all_text.get(f"services/{slug}.html", "")
+        if f'href="/service-areas/{town}/{slug}"' not in svc_text:
+            errors.append(f"Highland service page {slug} does not link town variant {town}")
+if combo_count != 189: errors.append(f"combo page count {combo_count} != 189")
+# word-count stats
+def _stats(label, rels):
+    ws = [word_counts[r] for r in rels if r in word_counts]
+    if ws: print(f"Words {label}: n={len(ws)} min={min(ws)} median={int(statistics.median(ws))} max={max(ws)}")
+_stats("homepage", ["index.html"])
+_stats("service", [r for r in word_counts if r.startswith("services/")])
+_stats("town", [r for r in word_counts if re.match(r"service-areas/[^/]+\.html", r)])
+_stats("combo", [r for r in word_counts if re.match(r"service-areas/[^/]+/[^/]+\.html", r)])
+_stats("guide", [r for r in word_counts if r.startswith("resources/")])
+_stats("hub", ["services.html", "service-areas.html", "resources.html"])
+_stats("static", [r for r in word_counts if "/" not in r and r not in ("index.html","services.html","service-areas.html","resources.html","404.html")])
 # sitemap match
 sm = (ROOT/"sitemap.xml").read_text()
 sm_urls = re.findall(r"<loc>(.*?)</loc>", sm)
