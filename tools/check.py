@@ -70,8 +70,8 @@ for f in html_files:
         if "<img" not in text: errors.append(f"{rel}: service/location page has no image")
     if rel == "index.html":
         if "Why Choose Us" not in text: errors.append("homepage: Why Choose Us section missing")
-        if "plumber-highland-mi-hero.webp" not in text: errors.append("homepage: hero image missing")
-        if "highland-michigan-lake-home.webp" not in text: errors.append("homepage: lake image missing")
+        if "plumber-highland-mi-hero.svg" not in text: errors.append("homepage: hero image missing")
+        if "highland-michigan-lake-home.svg" not in text: errors.append("homepage: lake image missing")
     # footer on every page links all services + locations
     for slug in SERVICE_SLUGS:
         if f'href="/services/{slug}"' not in text: errors.append(f"{rel}: missing service link {slug}")

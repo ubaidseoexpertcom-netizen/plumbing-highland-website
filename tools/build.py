@@ -10,10 +10,10 @@ AREAS = ["Highland, MI","White Lake, MI","Milford, MI","Commerce Township, MI","
 PAGES = []  # (path, title, intent)
 
 IMAGES={
- "hero":("/assets/images/plumber-highland-mi-hero.webp",1600,760,"Plumber repairing kitchen sink plumbing in a Michigan home"),
- "tankless":("/assets/images/tankless-water-heater-installation-highland-mi.webp",1600,1200,"Tankless water heater installation on a basement wall"),
- "drain":("/assets/images/drain-camera-inspection-sump-pump-highland-mi.webp",1600,1200,"Drain camera inspection and sump pump equipment in a basement"),
- "lake":("/assets/images/highland-michigan-lake-home.webp",1600,760,"Lake home in Highland, Michigan at golden hour"),
+ "hero":("/assets/images/plumber-highland-mi-hero.svg",1600,760,"Plumber repairing kitchen sink plumbing in a Michigan home"),
+ "tankless":("/assets/images/tankless-water-heater-installation-highland-mi.svg",1600,1200,"Tankless water heater installation on a basement wall"),
+ "drain":("/assets/images/drain-camera-inspection-sump-pump-highland-mi.svg",1600,1200,"Drain camera inspection and sump pump equipment in a basement"),
+ "lake":("/assets/images/highland-michigan-lake-home.svg",1600,760,"Lake home in Highland, Michigan at golden hour"),
 }
 def img(key,cls="photo",eager=False,alt=None):
     src,w,h,defalt=IMAGES[key]
