@@ -18,32 +18,110 @@ IMAGES={
  "bathroom":("/assets/images/bathroom-faucet-shower-repair-highland-mi.svg",1400,1050,"Plumber repairing a bathroom faucet and shower fixture"),
  "well":("/assets/images/well-pressure-tank-water-softener-highland-mi.svg",1400,1050,"Well pressure tank and water softener system in a Michigan home"),
  "sump":("/assets/images/sump-pump-replacement-highland-mi.svg",1400,1050,"Plumber replacing a sump pump in a basement pit"),
+ "toilet":("/assets/images/toilet-installation-highland-mi.svg",1400,1050,"Plumber installing a new toilet in a Michigan bathroom"),
+ "copper":("/assets/images/copper-pipe-repair-highland-mi.svg",1400,1050,"Plumber soldering a copper pipe repair joint"),
+ "outdoor":("/assets/images/outdoor-hose-bib-winter-highland-mi.svg",1400,1050,"Frost-free outdoor hose bib on a Michigan home in winter"),
+ "leakimg":("/assets/images/leak-detection-equipment-highland-mi.svg",1400,1050,"Leak detection equipment used to locate a hidden plumbing leak"),
 }
 def img(key,cls="photo",eager=False,alt=None):
     src,w,h,defalt=IMAGES[key]
     load='fetchpriority="high"' if eager else 'loading="lazy"'
     return '<img class="%s" src="%s" alt="%s" width="%s" height="%s" %s decoding="async">' % (cls,src,esc(alt or defalt),w,h,load)
 SERVICE_IMAGE={
- "emergency-plumber":"hero","leak-detection":"hero","pipe-repair-and-repiping":"hero",
- "burst-pipe-repair":"sump","sump-pump":"sump","outdoor-and-seasonal-plumbing":"sump",
+ "emergency-plumber":"leakimg","leak-detection":"leakimg","pipe-repair-and-repiping":"copper",
+ "burst-pipe-repair":"copper","sump-pump":"sump","outdoor-and-seasonal-plumbing":"outdoor",
  "drain-cleaning":"drain","camera-inspection":"drain","main-drain-line-repair":"drain",
  "water-heater-repair":"tankless","water-heater-installation":"tankless","tankless-water-heater":"tankless","gas-line-services":"tankless",
- "toilet-repair-and-installation":"bathroom","faucets-sinks-and-showers":"bathroom","garbage-disposal":"bathroom",
- "well-pump-and-pressure-tank":"well","water-softener-and-filtration":"well","water-line-repair":"well",
+ "toilet-repair-and-installation":"toilet","faucets-sinks-and-showers":"bathroom","garbage-disposal":"bathroom",
+ "well-pump-and-pressure-tank":"well","water-softener-and-filtration":"well","water-line-repair":"copper",
  "water-pressure-problems":"well","backflow-prevention":"well",
 }
-# Card rotation: all 8 photos across the 21 cards, none more than 3 times, neighbours differ.
+# Card rotation: all 12 photos across the 21 cards, none more than 3 times, neighbours differ.
 CARD_IMAGE={
- "emergency-plumber":"hero","burst-pipe-repair":"sump","drain-cleaning":"drain","camera-inspection":"why",
- "main-drain-line-repair":"drain","water-heater-repair":"tankless","water-heater-installation":"hero",
- "tankless-water-heater":"tankless","leak-detection":"lake","pipe-repair-and-repiping":"hero",
- "toilet-repair-and-installation":"bathroom","faucets-sinks-and-showers":"why","garbage-disposal":"bathroom",
+ "emergency-plumber":"leakimg","burst-pipe-repair":"copper","drain-cleaning":"drain","camera-inspection":"why",
+ "main-drain-line-repair":"lake","water-heater-repair":"tankless","water-heater-installation":"hero",
+ "tankless-water-heater":"tankless","leak-detection":"leakimg","pipe-repair-and-repiping":"copper",
+ "toilet-repair-and-installation":"toilet","faucets-sinks-and-showers":"bathroom","garbage-disposal":"hero",
  "sump-pump":"sump","well-pump-and-pressure-tank":"well","water-softener-and-filtration":"lake",
- "water-line-repair":"well","water-pressure-problems":"why","backflow-prevention":"well",
- "gas-line-services":"tankless","outdoor-and-seasonal-plumbing":"lake",
+ "water-line-repair":"copper","water-pressure-problems":"why","backflow-prevention":"well",
+ "gas-line-services":"tankless","outdoor-and-seasonal-plumbing":"outdoor",
 }
 def card_image(slug): return CARD_IMAGE.get(slug,"hero")
 def service_image(slug): return SERVICE_IMAGE.get(slug,"hero")
+
+# ===== Design v3 helpers =====
+ICONS={
+ "check":'<path d="M4 12.5l5 5L20 6.5"/>',
+ "alert":'<path d="M12 3L2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>',
+ "tool":'<path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.8 3.5-.7a4 4 0 0 1-5.2 4.5L7 22l-3-3 9.5-9.5z"/>',
+ "pin":'<path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ "phone":'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ "doc":'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4M9 7h6"/>',
+ "shield":'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ "drop":'<path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z"/>',
+ "clock":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ "tag":'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.8"/>',
+}
+def icon(name,cls="sec-icon"):
+    return ('<span class="%s" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg></span>' % (cls,ICONS[name]))
+def trust_chips(place="Highland, MI and nearby towns"):
+    return ('<ul class="trust-chips"><li>Free referral service</li><li>No cost to call</li>'
+            '<li>Free quote conversation</li><li>%s</li></ul>' % esc(place))
+def page_hero(eyebrow,h1,intro_html,ikey,place="Highland, MI and nearby towns"):
+    return f'''<section class="page-hero"><div class="wrap hero-split"><div class="hero-copy">
+<p class="eyebrow">{esc(eyebrow)}</p><h1>{esc(h1)}</h1><div class="hero-intro">{intro_html}</div>
+<div class="cta-row"><a class="btn btn-lg" href="{TEL}">Call {PHONE} for a free quote</a><a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a></div>
+{trust_chips(place)}
+<p class="disclosure">{DISCLOSURE}</p></div>
+<figure class="hero-figure">{img(ikey,"photo hero-photo",eager=True)}
+<figcaption class="hero-phone-chip"><a href="{TEL}">{icon("phone","chip-icon")} Call {PHONE}</a><span>Free referral service, no cost to call</span></figcaption>
+</figure></div></section>'''
+def sidebar(quick_title,quick_links_html):
+    areas="".join('<li><a href="/service-areas/%s">Plumber in %s, MI</a></li>' % (l["slug"],esc(l["name"])) for l in LOCATIONS)
+    return f'''<aside class="sidebar" aria-label="Quick actions and links">
+<div class="side-cta"><p class="eyebrow eyebrow-red">Free quote</p><h2>Talk through the project</h2>
+<p>Call for a free quote conversation and a free estimate discussion with an independent contractor. Availability varies by contractor and area.</p>
+<a class="btn btn-lg side-call" href="{TEL}">Call {PHONE}</a>
+<a class="btn btn-ghost side-callback" href="/contact">Request a callback</a>
+<p class="side-note">Free referral service. No cost to call. Independent contractors perform all work.</p></div>
+<nav class="side-card" aria-label="{esc(quick_title)}"><h2>{esc(quick_title)}</h2><ul class="side-links">{quick_links_html}</ul></nav>
+<nav class="side-card" aria-label="Service areas"><h2>Service areas</h2><ul class="side-links"><li><a href="/">Plumber in Highland, MI</a></li>{areas}<li><a href="/service-areas">All service areas</a></li></ul></nav>
+<div class="side-card side-verify">{icon("shield")}<h2>Verify before hiring</h2>
+<p>Licence, insurance, permits and written scope come first. The hiring guide explains Michigan LARA lookup and permit checks step by step.</p>
+<p><a class="side-guide-link" href="/hiring-guide">Read the hiring guide</a></p></div>
+</aside>'''
+def layout_open(): return '<section class="section content-band"><div class="wrap layout"><div class="main-col">'
+def layout_close(side_html): return '</div>' + side_html + '</div></section>'
+def checklist(items):
+    return '<ul class="check-grid">' + "".join('<li>%s<span>%s</span></li>' % (icon("check","check-icon"),esc(i)) for i in items) + '</ul>'
+def cause_cards(items):
+    return '<div class="cause-grid">' + "".join('<div class="cause-card">%s<p>%s</p></div>' % (icon("alert","cause-icon"),esc(i)) for i in items) + '</div>'
+def timeline(items):
+    return '<ol class="timeline">' + "".join('<li><span class="tl-num">%d</span><div><p>%s</p></div></li>' % (i+1,esc(t)) for i,t in enumerate(items)) + '</ol>'
+def figure_block(ikey,caption):
+    return f'<figure class="content-figure">{img(ikey,"photo")}<figcaption>{esc(caption)} Photo illustrative.</figcaption></figure>'
+SECOND_IMAGE={"emergency-plumber":"hero","burst-pipe-repair":"outdoor","drain-cleaning":"sump",
+ "camera-inspection":"drain","main-drain-line-repair":"copper","water-heater-repair":"bathroom",
+ "water-heater-installation":"tankless","tankless-water-heater":"well","leak-detection":"copper",
+ "pipe-repair-and-repiping":"leakimg","toilet-repair-and-installation":"bathroom",
+ "faucets-sinks-and-showers":"toilet","garbage-disposal":"bathroom","sump-pump":"drain",
+ "well-pump-and-pressure-tank":"lake","water-softener-and-filtration":"well",
+ "water-line-repair":"lake","water-pressure-problems":"well","backflow-prevention":"outdoor",
+ "gas-line-services":"tankless","outdoor-and-seasonal-plumbing":"lake"}
+def second_image(slug,hero_key):
+    k=SECOND_IMAGE.get(slug,"lake")
+    return k if k!=hero_key else "hero"
+def map_section(town,zips="48356 and 48357"):
+    q=town.replace(" ","+")+"%2C+MI"
+    return f'''<section class="section map-band"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Service area map</p><h2>Plumber referrals in {esc(town)}, MI</h2>
+<p class="sec-sub">{esc(town)}, Michigan ({esc(zips)}). Availability varies by independent contractor and exact address, so calling {PHONE} to check the ZIP code is the practical next step.</p></div>
+<div class="map-frame"><iframe src="https://www.google.com/maps?q={q}&output=embed" title="Map of {esc(town)}, Michigan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="map-caption"><p>{icon("pin","chip-icon")} <strong>{esc(town)}, MI</strong> <span>ZIP codes {esc(zips)}</span></p>
+<a class="btn" href="{TEL}">Call {PHONE} for a free quote</a></div>
+<p class="disclosure">{DISCLOSURE}</p>
+</div></section>'''
 WHY_POINTS=[
  ("Highland-focused local knowledge","Wells, septic systems, lake homes, crawl spaces and frozen pipes are everyday Highland plumbing realities. The guides and hiring checks on this site are written for those conditions."),
  ("Transparent connection-service model","The model is stated plainly: independent contractors perform all work. This free referral service does not pretend to be a plumbing company, and no invented reviews or ratings appear on this site."),
@@ -320,6 +398,118 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);pad
 .cta-sub{color:#dbe8f5;font-size:1.08rem;margin:0}
 .cta-center{justify-content:center;margin:28px 0 6px}
 @media(max-width:900px){.section{padding:52px 0}.why-layout{grid-template-columns:1fr}.why-media{min-height:300px}.emergency-band{padding:56px 0}}
+
+/* ===== Design v3: service-page UI/UX ===== */
+.wrap{max-width:1240px}
+body{font-size:17px}
+h2{letter-spacing:-.01em}
+.main-col h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin:0 0 14px;padding-top:8px}
+.main-col h3{color:var(--navy);font-size:1.15rem;margin:26px 0 8px}
+.main-col p{color:#2c3a46}
+.breadcrumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.breadcrumbs a{background:#eef3f8;border:1px solid var(--line);border-radius:999px;padding:4px 13px;text-decoration:none;font-weight:700;font-size:.88rem}
+.breadcrumbs span[aria-current]{font-weight:700;color:var(--navy)}
+/* split hero */
+.page-hero{background:radial-gradient(900px 420px at 88% -80px,rgba(249,115,22,.34),transparent 60%),linear-gradient(135deg,#071a2e,var(--navy) 55%,var(--navy2));padding:58px 0 64px;overflow:hidden}
+.hero-split{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.hero-copy h1{margin:.15em 0 .35em}
+.hero-intro p{font-size:1.12rem;color:#dbe8f5;margin:0}
+.hero-intro a{color:#ffb27a}
+.trust-chips{list-style:none;display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:0 0 20px}
+.trust-chips li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:.86rem;padding:7px 14px;border-radius:999px}
+.hero-figure{position:relative;margin:0}
+.hero-figure .hero-photo{aspect-ratio:4/3;object-fit:cover;object-position:center 32%;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.22)}
+.hero-phone-chip{position:absolute;left:18px;bottom:18px;display:flex;flex-direction:column;gap:2px;background:rgba(7,26,46,.92);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:13px 18px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.hero-phone-chip a{color:#fff;text-decoration:none;font-weight:900;font-size:1.12rem;display:flex;align-items:center;gap:9px}
+.hero-phone-chip span{color:#c7d6e6;font-size:.82rem;font-weight:700}
+.chip-icon{display:inline-flex;color:var(--orange)}
+.hero .hero-figure .hero-photo{aspect-ratio:16/10}
+/* layout + sidebar */
+.content-band{background:linear-gradient(180deg,#fff,#f7fafc)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}
+.main-col{min-width:0}
+.sidebar{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px}
+.side-cta{background:linear-gradient(150deg,var(--navy) 20%,var(--navy2) 70%,#7a2d0c 145%);color:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 20px 46px rgba(10,37,64,.28)}
+.side-cta h2{color:#fff;font-size:1.45rem;margin:4px 0 10px}
+.side-cta p{color:#dbe8f5;margin:0 0 16px}
+.side-call{display:block;text-align:center;margin-bottom:12px}
+.side-callback{display:block;text-align:center}
+.side-note{font-size:.88rem;color:#b9cbdd!important;margin:16px 0 0!important}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 26px rgba(10,37,64,.07)}
+.side-card h2{font-size:1.08rem;margin:0 0 14px;padding-bottom:10px;border-bottom:3px solid var(--orange);display:inline-block}
+.side-links{list-style:none;padding:0;margin:0}
+.side-links li{border-bottom:1px solid #edf2f6}
+.side-links li:last-child{border-bottom:0}
+.side-links a{display:block;padding:9px 4px;text-decoration:none;font-weight:700;color:var(--navy2)}
+.side-links a:hover{color:var(--copper);padding-left:9px}
+.side-links a{transition:padding .15s ease,color .15s ease}
+.side-verify .sec-icon{margin-bottom:12px}
+.side-verify p{color:var(--muted);margin:0 0 12px}
+.side-guide-link{font-weight:900;text-decoration:none}
+.sec-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--orange),var(--copper));box-shadow:0 8px 20px rgba(249,115,22,.32)}
+/* content blocks */
+.block-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;margin:0 0 26px;box-shadow:0 8px 28px rgba(10,37,64,.06)}
+.block-card>h2{display:flex;align-items:center;gap:14px;margin-top:0}
+.block-card>h2 .sec-icon{flex:none}
+.callout{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;border-left:6px solid var(--orange);border-radius:16px;padding:24px 26px;margin:0 0 26px}
+.callout h2,.callout h3{margin-top:0}
+.check-grid{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.check-grid li{display:flex;gap:12px;align-items:flex-start;background:#f6f9fc;border:1px solid #e2ecf4;border-radius:14px;padding:15px 16px;font-weight:600;color:#24333f}
+.check-icon{display:inline-flex;flex:none;width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;background:#e8f6ec;color:#15803d;margin-top:1px}
+.cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.cause-card{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy2);border-radius:14px;padding:17px;box-shadow:0 5px 18px rgba(10,37,64,.05)}
+.cause-card p{margin:0;font-weight:600;color:#24333f}
+.cause-icon{display:inline-flex;flex:none;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#fff1e6;color:var(--copper)}
+.timeline{list-style:none;padding:0;margin:20px 0 4px;position:relative}
+.timeline::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;border-left:3px dashed #c3d3e2}
+.timeline li{position:relative;display:flex;gap:18px;padding:0 0 22px}
+.timeline li:last-child{padding-bottom:4px}
+.tl-num{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--copper));color:#fff;font-weight:900;font-size:1.1rem;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(249,115,22,.35)}
+.timeline p{margin:8px 0 0;font-weight:600;color:#24333f}
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.cost-card{background:#f6f9fc;border:1px solid #e2ecf4;border-radius:16px;padding:22px}
+.cost-card h3{margin:12px 0 8px}
+.cost-card p{margin:0;color:var(--muted)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.q-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy2);border-radius:16px;padding:22px;box-shadow:0 5px 18px rgba(10,37,64,.05)}
+.q-card h3{margin:0 0 8px}
+.q-card p{margin:0;color:var(--muted)}
+.content-figure{margin:6px 0 28px;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(10,37,64,.16);background:#fff;border:1px solid var(--line)}
+.content-figure img{aspect-ratio:16/8;object-fit:cover;object-position:center 32%;border-radius:0}
+.content-figure figcaption{padding:13px 18px;color:var(--muted);font-size:.92rem;font-weight:600}
+/* pill links */
+.link-cloud{columns:auto;display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0 8px}
+.link-cloud li{margin:0}
+.link-cloud a{display:inline-block;background:#fff;border:1.5px solid #c9d9e8;color:var(--navy2);font-weight:800;text-decoration:none;border-radius:999px;padding:9px 16px;font-size:.94rem;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+.link-cloud a:hover{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-2px)}
+/* map */
+.map-band{background:linear-gradient(180deg,#eef3f8,#f8fafc)}
+.map-frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 52px rgba(10,37,64,.16);background:#dbe4ec}
+.map-frame iframe{display:block;width:100%;height:420px;border:0}
+.map-caption{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:20px}
+.map-caption p{display:flex;align-items:center;gap:9px;margin:0;font-size:1.05rem;color:var(--navy)}
+.map-caption span{color:var(--muted);font-weight:700}
+.map-band .disclosure{margin-top:20px;background:rgba(249,115,22,.12);color:#5b3a1e}
+/* disclosure overlap fix */
+.disclosure{position:static;line-height:1.6;overflow:visible;overflow-wrap:break-word}
+.cta-band .disclosure{margin-top:26px}
+.cta-band{padding-bottom:84px}
+.faq-band .wrap{max-width:920px}
+@media(max-width:1020px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;order:2}
+ .hero-split{grid-template-columns:1fr;gap:30px}
+ .hero-figure .hero-photo{aspect-ratio:16/10}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .check-grid,.cause-grid,.cost-grid,.q-grid{grid-template-columns:1fr}
+ .block-card{padding:22px 18px}
+ .map-frame iframe{height:320px}
+ .hero-phone-chip{left:12px;bottom:12px;right:12px}
+ .page-hero{padding:42px 0 48px}
+}
+@media(prefers-reduced-motion:reduce){.link-cloud a,.side-links a{transition:none}}
 
 """
 JS=r"""
@@ -615,21 +805,23 @@ CATEGORY_ANGLE={
 }
 def town_profile(loc): return TOWN_PROFILE[loc["slug"]]
 def questions_block(service_name,place):
-    return f'''<h2>Questions to ask an independent contractor in {esc(place)}</h2>
+    return f'''<div class="block-card"><h2>{icon("doc")}Questions to ask an independent contractor in {esc(place)}</h2>
 <p>A free quote conversation is the right moment to test clarity. Homeowners can ask for a free estimate in writing and compare answers across contractors before hiring anyone for {esc(service_name.lower())} in {esc(place)}.</p>
-<h3>Licence, insurance and permits</h3>
-<p>Ask for the licence number, insurance certificate and permit plan, then verify details through Michigan LARA and the relevant township or county office. Gas, well and septic work can require specialist credentials beyond a general plumbing licence.</p>
-<h3>Scope, pricing basis and warranty terms</h3>
-<p>Ask what the written scope includes, what could change the price after opening walls, floors or ground, and what warranty terms apply to labour and parts. Payment schedule, cleanup and change approvals belong in writing as well.</p>
-<h3>Local system experience</h3>
-<p>Ask about experience with private wells, septic systems, crawl spaces, lake homes or seasonal properties where those features apply. Local system knowledge often decides whether a repair lasts.</p>'''
+<div class="q-grid"><div class="q-card"><h3>Licence, insurance and permits</h3>
+<p>Ask for the licence number, insurance certificate and permit plan, then verify details through Michigan LARA and the relevant township or county office. Gas, well and septic work can require specialist credentials beyond a general plumbing licence.</p></div>
+<div class="q-card"><h3>Scope, pricing basis and warranty terms</h3>
+<p>Ask what the written scope includes, what could change the price after opening walls, floors or ground, and what warranty terms apply to labour and parts. Payment schedule, cleanup and change approvals belong in writing as well.</p></div>
+<div class="q-card"><h3>Local system experience</h3>
+<p>Ask about experience with private wells, septic systems, crawl spaces, lake homes or seasonal properties where those features apply. Local system knowledge often decides whether a repair lasts.</p></div>
+<div class="q-card"><h3>Free quote and free estimate</h3>
+<p>Ask for a free quote conversation first, then a free estimate in writing with scope, materials, permits, timeline and warranty terms listed line by line.</p></div></div></div>'''
 def cost_block(service_name,place,options):
-    return f'''<h2>{esc(service_name)} cost factors in {esc(place)}</h2>
+    return f'''<div class="block-card"><h2>{icon("tag")}{esc(service_name)} cost factors in {esc(place)}</h2>
 <p>{esc(options)}</p>
-<h3>Access and hidden conditions</h3>
-<p>Finished walls, tight crawl spaces, deep burial, long rural runs and surface restoration all affect labour time. Camera inspection, pressure testing or water testing can reduce guesswork before a final scope is priced.</p>
-<h3>Comparing a free quote and free estimate</h3>
-<p>Homeowners can call {PHONE} for a free quote conversation, then compare free estimate documents from independent contractors on scope, materials, permits, warranty terms and schedule. There is no cost to call this free referral service, and pricing for work is set by the contractor.</p>'''
+<div class="cost-grid"><div class="cost-card">{icon("tool")}<h3>Access and hidden conditions</h3>
+<p>Finished walls, tight crawl spaces, deep burial, long rural runs and surface restoration all affect labour time. Camera inspection, pressure testing or water testing can reduce guesswork before a final scope is priced.</p></div>
+<div class="cost-card">{icon("doc")}<h3>Comparing a free quote and free estimate</h3>
+<p>Homeowners can call {PHONE} for a free quote conversation, then compare free estimate documents from independent contractors on scope, materials, permits, warranty terms and schedule. There is no cost to call this free referral service, and pricing for work is set by the contractor.</p></div></div></div>'''
 def expanded_service_faqs(s):
     faqs=list(s["faqs"])
     faqs.append((f"How can homeowners get a free quote for {s['name'].lower()} in Highland, MI?",
@@ -679,43 +871,43 @@ def combo_page(s,loc):
     related_town="".join(f'<div class="card"><div class="card-img">{img(card_image(r))}</div><h3><a href="/service-areas/{loc["slug"]}/{r}">{BY_SLUG[r]["name"]} in {esc(n)}, MI</a></h3><p>Related service in {esc(n)}.</p></div>' for r in s["related"])
     other_towns="".join(f'<li><a href="/service-areas/{o["slug"]}/{s["slug"]}">{esc(svc)} in {esc(o["name"])}, MI</a></li>' for o in LOCATIONS if o["slug"]!=loc["slug"])
     town_services="".join(f'<li><a href="/service-areas/{loc["slug"]}/{x["slug"]}">{esc(x["name"])} in {esc(n)}, MI</a></li>' for x in SERVICES)
+    quick="".join(f'<li><a href="/service-areas/{loc["slug"]}/{r}">{BY_SLUG[r]["name"]} in {esc(n)}, MI</a></li>' for r in s["related"])
+    quick+=f'<li><a href="/services/{s["slug"]}">{esc(svc)} in Highland, MI</a></li><li><a href="/service-areas/{loc["slug"]}">Plumber in {esc(n)}, MI</a></li>'
     faqs=combo_faqs(s,loc)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(s["cat"])} · {esc(n)}, MI · {esc(loc["zips"])}</p>
-<h1>{esc(svc)} in {esc(n)}, MI</h1><p>{esc(intros[variant])}</p>
-<div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE} for a free quote</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img(ikey,"photo",eager=True)}</div>
-</div></section>
-<section class="section"><div class="wrap narrow">
-<h2>{esc(svc)} for {esc(n)} homes</h2>
+    probs=loc.get("problems",["Frozen and burst pipes in crawl spaces and seasonal spaces","Well pressure and pressure-tank problems","Sump pump failure during snowmelt and heavy rain","Drain and main-line backups, including root intrusion","Water-heater problems from hard well water"])
+    body=page_hero(f"{s['cat']} · {n}, MI · {loc['zips']}",f"{svc} in {n}, MI",f"<p>{esc(intros[variant])}</p>",ikey,place=f"{n}, MI · {loc['zips']}")
+    body+=layout_open()+f'''
+<div class="block-card"><h2>{icon("pin")}{esc(svc)} for {esc(n)} homes</h2>
 <p>{esc(CATEGORY_ANGLE[s["cat"]])}</p>
 <p>{esc(loc["local"])}</p>
 <h3>Why local context matters in {esc(n)}</h3>
-<p>{esc(n)} is characterised by {esc(prof["character"])}. Plumbing scopes that ignore {esc(prof["risk"])} tend to miss the cause behind the symptom. Mention ZIP code {esc(loc["zips"])}, water supply, septic or sewer setup, foundation type and seasonal use during the free quote conversation so an independent contractor can scope {esc(svc.lower())} accurately.</p>
-<h2>Signs {esc(svc.lower())} help is needed in {esc(n)}</h2>{bullets(s["signs"])}
+<p>{esc(n)} is characterised by {esc(prof["character"])}. Plumbing scopes that ignore {esc(prof["risk"])} tend to miss the cause behind the symptom. Mention ZIP code {esc(loc["zips"])}, water supply, septic or sewer setup, foundation type and seasonal use during the free quote conversation so an independent contractor can scope {esc(svc.lower())} accurately.</p></div>
+<div class="block-card"><h2>{icon("check")}Signs {esc(svc.lower())} help is needed in {esc(n)}</h2>{checklist(s["signs"])}
 <h3>When to call promptly</h3>
-<p>Active leaks, sewage backup, gas smell, loss of water and rapidly worsening pressure problems deserve prompt attention. Shut off the main water valve for major leaks, keep clear of wet electrical areas, and leave the home before calling the utility or 911 if a gas smell is present.</p>
-<h2>Common causes behind {esc(svc.lower())} problems</h2>{bullets(s["causes"])}
+<p>Active leaks, sewage backup, gas smell, loss of water and rapidly worsening pressure problems deserve prompt attention. Shut off the main water valve for major leaks, keep clear of wet electrical areas, and leave the home before calling the utility or 911 if a gas smell is present.</p></div>
+<div class="block-card"><h2>{icon("alert")}Common causes behind {esc(svc.lower())} problems</h2>{cause_cards(s["causes"])}
 <h3>{esc(n)} plumbing problems that overlap with {esc(svc.lower())}</h3>
 <p>Local jobs in {esc(n)} frequently involve the following conditions, and each one can change how {esc(svc.lower())} is scoped, permitted and priced:</p>
-{bullets(loc.get("problems",["Frozen and burst pipes in crawl spaces and seasonal spaces","Well pressure and pressure-tank problems","Sump pump failure during snowmelt and heavy rain","Drain and main-line backups, including root intrusion","Water-heater problems from hard well water"]))}
-<h2>What an independent contractor may do in {esc(n)}</h2>{bullets(s["process"])}
+{checklist(probs)}</div>
+{figure_block(second_image(s["slug"],ikey),f"{svc} work in the {n}, MI area.")}
+<div class="block-card"><h2>{icon("tool")}What an independent contractor may do in {esc(n)}</h2>{timeline(s["process"])}
 <h3>Diagnosis before demolition or digging</h3>
-<p>Testing, inspection and locating steps protect finished surfaces, landscaping, wells and septic components. Ask how findings will be documented and how the final scope changes if hidden damage appears.</p>
+<p>Testing, inspection and locating steps protect finished surfaces, landscaping, wells and septic components. Ask how findings will be documented and how the final scope changes if hidden damage appears.</p></div>
 {cost_block(svc,n+", MI",s["options"])}
-<h2>{esc(n)}, MI considerations for {esc(svc.lower())}</h2>
+<div class="callout"><h2>{esc(n)}, MI considerations for {esc(svc.lower())}</h2>
 <p>Regional experience from Highland, MI lake homes, private wells and septic systems is relevant background, while the {esc(n)} scope still depends on the individual property: {esc(prof["housing"])}, {esc(prof["water"])}, and exposure to {esc(prof["risk"])}. Permits, credentials and setbacks should be confirmed for the exact {esc(n)} address before work begins.</p>
-<p>Highland, MI remains the primary area for this free referral service. The matching Highland page is <a href="/services/{s["slug"]}">{esc(svc)} in Highland, MI</a>, and the town hub is <a href="/service-areas/{loc["slug"]}">Plumber in {esc(n)}, MI</a>. Availability in {esc(n)} varies by contractor, so calling {PHONE} to check the ZIP code is the practical next step.</p>
+<p>Highland, MI remains the primary area for this free referral service. The matching Highland page is <a href="/services/{s["slug"]}">{esc(svc)} in Highland, MI</a>, and the town hub is <a href="/service-areas/{loc["slug"]}">Plumber in {esc(n)}, MI</a>. Availability in {esc(n)} varies by contractor, so calling {PHONE} to check the ZIP code is the practical next step.</p></div>
 {questions_block(svc,n+", MI")}
-<h2>{esc(svc)} in nearby towns</h2>
+<div class="block-card"><h2>{icon("pin")}{esc(svc)} in nearby towns</h2>
 <p>Homeowners near town boundaries can compare dedicated pages for the same service in neighbouring communities. Availability still depends on the independent contractor and exact address.</p>
 <ul class="link-cloud">{other_towns}</ul>
-<h2>All plumbing services in {esc(n)}, MI</h2>
-<ul class="link-cloud">{town_services}</ul>
-</div></section>
-{why_section(compact=True)}
-<section class="section alt"><div class="wrap"><h2>Related services in {esc(n)}, MI</h2><div class="grid">{related_town}</div></div></section>
-{faq_html(faqs)}{cta(f"Need {svc.lower()} in {n}, MI?")}'''
+<h3>All plumbing services in {esc(n)}, MI</h3>
+<ul class="link-cloud">{town_services}</ul></div>
+'''
+    body+=layout_close(sidebar(f"Related services in {n}, MI",quick))
+    body+=why_section(compact=True)
+    body+=f'<section class="section alt"><div class="wrap"><div class="sec-head"><p class="eyebrow">Related services</p><h2>Related services in {esc(n)}, MI</h2></div><div class="grid">{related_town}</div></div></section>'
+    body+=faq_html(faqs)+map_section(n,loc["zips"])+cta(f"Need {svc.lower()} in {n}, MI?")
     extra={"@type":"Service","@id":BASE+path+"#service","name":f"{svc} in {n}, MI","serviceType":svc,
       "provider":{"@id":BASE+"/#organization"},
       "areaServed":{"@type":"City","name":f"{n}, MI"},
@@ -730,38 +922,37 @@ def service_page(s):
     faqs=expanded_service_faqs(s)
     town_variants="".join(f'<li><a href="/service-areas/{l["slug"]}/{s["slug"]}">{esc(s["name"])} in {esc(l["name"])}, MI</a></li>' for l in LOCATIONS)
     related="".join(f'<div class="card"><div class="card-img">{img(card_image(r))}</div><h3><a href="/services/{r}">{BY_SLUG[r]["name"]}</a></h3><p>Related service for Highland homes.</p></div>' for r in s["related"])
+    quick="".join(f'<li><a href="/services/{r}">{BY_SLUG[r]["name"]} in Highland, MI</a></li>' for r in s["related"])
+    quick+='<li><a href="/services">All plumbing services</a></li><li><a href="/hiring-guide">Hiring guide</a></li>'
     ikey=service_image(s["slug"])
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">{esc(s["cat"])} \u00b7 Highland, MI</p>
-<h1>{esc(s["name"])} in Highland, MI</h1><p>{esc(s["intro"])}</p>
-<div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE} for a free quote</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img(ikey,"photo",eager=True)}</div>
-</div></section>
-<section class="section"><div class="wrap narrow">
-<h2>{esc(s["name"])} in Highland, MI: local overview</h2>
+    body=page_hero(f"{s['cat']} · Highland, MI",f"{s['name']} in Highland, MI",f"<p>{esc(s['intro'])}</p>",ikey)
+    body+=layout_open()+f'''
+<div class="block-card"><h2>{icon("pin")}{esc(s["name"])} in Highland, MI: local overview</h2>
 <p>{esc(CATEGORY_ANGLE[s["cat"]])} Homeowners looking for a plumber near Highland, MI for {esc(s["name"].lower())} can call {PHONE} for a free quote conversation and ask an independent contractor for a free estimate in writing.</p>
 <h3>Highland homes and plumbing systems</h3>
-<p>Highland Township housing includes lakefront cottages, seasonal properties, rural lots and year-round homes, many using private wells and septic systems. Foundation type, water supply and septic or sewer setup should be mentioned during the first call.</p>
-<h2>Signs {esc(s["name"].lower())} help is needed</h2>{bullets(s["signs"])}
+<p>Highland Township housing includes lakefront cottages, seasonal properties, rural lots and year-round homes, many using private wells and septic systems. Foundation type, water supply and septic or sewer setup should be mentioned during the first call.</p></div>
+<div class="block-card"><h2>{icon("check")}Signs {esc(s["name"].lower())} help is needed</h2>{checklist(s["signs"])}
 <h3>When to call promptly</h3>
-<p>Active leaks, sewage backup, gas smell, loss of water and rapidly worsening symptoms deserve prompt attention. Safety steps come first, then a free quote conversation about scope and availability.</p>
-<h2>Common causes of {esc(s["name"].lower())} problems</h2>{bullets(s["causes"])}
-<h2>What an independent contractor may do</h2>{bullets(s["process"])}
+<p>Active leaks, sewage backup, gas smell, loss of water and rapidly worsening symptoms deserve prompt attention. Safety steps come first, then a free quote conversation about scope and availability.</p></div>
+<div class="block-card"><h2>{icon("alert")}Common causes of {esc(s["name"].lower())} problems</h2>{cause_cards(s["causes"])}</div>
+{figure_block(second_image(s["slug"],ikey),f"{s['name']} for Highland, MI homes.")}
+<div class="block-card"><h2>{icon("tool")}What an independent contractor may do</h2>{timeline(s["process"])}
 <h3>Diagnosis and written scope</h3>
-<p>Testing and inspection findings should be documented before a final scope is priced. Ask what happens if hidden damage appears and how change approvals are handled.</p>
+<p>Testing and inspection findings should be documented before a final scope is priced. Ask what happens if hidden damage appears and how change approvals are handled.</p></div>
 {cost_block(s["name"],"Highland, MI",s["options"])}
-<h2>Highland, MI considerations</h2><p>{esc(s["local"])}</p>
-<p>Highland ZIP codes 48356 and 48357 are the primary area. Read the <a href="/hiring-guide">hiring guide</a> before hiring, and check the <a href="/resources">resources</a> for related local guides.</p>
+<div class="callout"><h2>Highland, MI considerations</h2><p>{esc(s["local"])}</p>
+<p>Highland ZIP codes 48356 and 48357 are the primary area. Read the <a href="/hiring-guide">hiring guide</a> before hiring, and check the <a href="/resources">resources</a> for related local guides.</p></div>
 {questions_block(s["name"],"Highland, MI")}
-<h2>{esc(s["name"])} in nearby towns</h2>
+<div class="block-card"><h2>{icon("pin")}{esc(s["name"])} in nearby towns</h2>
 <p>Every nearby town has a dedicated {esc(s["name"].lower())} page with local housing, water and septic considerations. Availability varies by contractor and exact address.</p>
 <ul class="link-cloud">{town_variants}</ul>
-<h3>Plumber pages for nearby towns</h3>{all_locations_links()}
-</div></section>
-{why_section(compact=True)}
-<section class="section alt"><div class="wrap"><h2>Related services</h2><div class="grid">{related}</div>
-<h2>All plumbing services</h2>{all_services_links()}</div></section>
-{faq_html(faqs)}{cta()}'''
+<h3>Plumber pages for nearby towns</h3>{all_locations_links()}</div>
+'''
+    body+=layout_close(sidebar("Related services",quick))
+    body+=why_section(compact=True)
+    body+=f'''<section class="section alt"><div class="wrap"><div class="sec-head"><p class="eyebrow">Related services</p><h2>Related services</h2></div><div class="grid">{related}</div>
+<h2 style="margin-top:44px">All plumbing services</h2>{all_services_links()}</div></section>'''
+    body+=faq_html(faqs)+map_section("Highland")+cta()
     extra={"@type":"Service","@id":BASE+path+"#service","name":s["name"],"serviceType":s["name"],
       "provider":{"@id":BASE+"/#organization"},
       "areaServed":[{"@type":"City","name":a} for a in AREAS],
@@ -770,10 +961,8 @@ def service_page(s):
          crumbs=[("Home","/"),("Services","/services"),(s["name"],path)],og_image=ikey)
 def services_hub():
     cards="".join(f'<div class="card"><div class="card-img">{img(card_image(s["slug"]))}</div><p class="eyebrow">{esc(s["cat"])}</p><h3><a href="/services/{s["slug"]}">{esc(s["name"])}</a></h3><p>{esc(s["intro"][:150])}\u2026</p></div>' for s in SERVICES)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Services</p><h1>Plumbing Services in Highland, MI</h1>
-<p>Connect with independent contractors for the plumbing work Highland homes actually need, from burst pipes and sump pumps to well systems, septic-aware drain care and water heaters. Call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability.</p>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img("hero","photo",eager=True)}</div></div></section>
+    body=page_hero("Services · Highland, MI","Plumbing Services in Highland, MI",f"<p>Connect with independent contractors for the plumbing work Highland homes actually need, from burst pipes and sump pumps to well systems, septic-aware drain care and water heaters. Call {PHONE} to check availability.</p>","hero")
+    body+=f'''
 <section class="section"><div class="wrap"><div class="sec-head"><p class="eyebrow">Plumber services · Highland, MI</p><h2>All 21 plumbing services in Highland, MI</h2></div>
 <p class="sec-intro">Each service page covers signs, causes, contractor process, cost factors, Highland considerations and frequently asked questions. Homeowners can call {PHONE} for a free quote conversation, with no cost to call this free referral service.</p>
 <div class="grid">{cards}</div>
@@ -791,7 +980,7 @@ def services_hub():
 <h2>Free quote requests for Highland plumbing</h2>
 <p>Calling {PHONE} costs nothing. Homeowners can describe the problem, ZIP code and system type, then ask an independent contractor for a free estimate in writing before deciding.</p>
 </div></div></section>
-{why_section(compact=True)}{faq_html(GENERIC_FAQS)}{cta()}'''
+{why_section(compact=True)}{faq_html(GENERIC_FAQS)}{map_section('Highland')}{cta()}'''
     page("/services","services.html","Plumbing Services in Highland, MI | Free Quote Referrals",
       f"Browse 21 plumbing services for Highland, MI homes and connect with an independent contractor. Call {PHONE} for a free quote. Free referral service, no cost to call.",
       "Plumbing services hub, Highland, MI",body,faqs=GENERIC_FAQS,crumbs=[("Home","/"),("Services","/services")])
@@ -809,9 +998,11 @@ def homepage():
 <p class="eyebrow">Highland, Michigan \u00b7 48356 \u00b7 48357</p>
 <h1>Find an Independent Local Plumber in Highland, MI</h1>
 <p>From burst pipes in lake cottages to well pumps, septic-aware drain care, sump pumps and water heaters, connect with an independent plumbing contractor serving Highland homes. Call to check availability and talk through your project.</p>
-<div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
+<div class="cta-row"><a class="btn btn-lg" href="{TEL}">Call {PHONE} for a free quote</a><a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a></div>
+{trust_chips()}
 <p class="disclosure">{DISCLOSURE}</p></div>
-<div class="hero-media">{img("hero","photo",eager=True)}<p class="caption" style="color:#c7d6e6">Photos are illustrative.</p></div>
+<figure class="hero-figure">{img("hero","photo hero-photo",eager=True)}
+<figcaption class="hero-phone-chip"><a href="{TEL}">{icon("phone","chip-icon")} Call {PHONE}</a><span>Free referral service, no cost to call. Photos illustrative.</span></figcaption></figure>
 </div></section>
 <div class="trust-bar"><div class="wrap"><span>Highland, MI</span><span>\u00b7 Wells &amp; Septic</span><span>\u00b7 Lake Homes</span><span>\u00b7 Frozen-Pipe Country</span><span>\u00b7 Call <a href="{TEL}">{PHONE}</a></span></div></div>
 <section class="section"><div class="wrap"><div class="sec-head"><p class="eyebrow">Plumbing services \u00b7 Highland, MI</p><h2>All plumbing services Highland homes ask about</h2></div>
@@ -864,7 +1055,7 @@ def homepage():
 <p>Water heater replacement, repiping, fixture remodels, softener installation and seasonal winterising reward planning, permit checks and written scopes agreed before work begins.</p>
 </div></section>
 <section class="section alt"><div class="wrap narrow"><div class="sec-head"><p class="eyebrow">Get started</p><h2>Request a callback for a free quote</h2></div>{form_html()}</div></section>
-{faq_html(HOME_FAQS)}{cta()}'''
+{faq_html(HOME_FAQS)}{map_section('Highland')}{cta()}'''
     page("/","index.html","Plumber in Highland, MI | Free Quote Referrals",
       f"Plumber in Highland, MI: connect with an independent contractor for drains, water heaters, wells and sump pumps. Call {PHONE} for a free quote. Free referral service, no cost to call.",
       "Plumber in Highland, MI (primary)",body,faqs=HOME_FAQS,og_image="hero")
@@ -940,27 +1131,31 @@ def location_page(loc):
     problems=loc.get("problems",["Frozen and burst pipes in crawl spaces and seasonal spaces","Well pressure and pressure-tank problems","Sump pump failure during snowmelt and heavy rain","Drain and main-line backups, including root intrusion","Water-heater problems from hard well water"])
     svc_cards="".join(f'<div class="card"><div class="card-img">{img(card_image(x["slug"]))}</div><h3><a href="/service-areas/{loc["slug"]}/{x["slug"]}">{esc(x["name"])} in {esc(loc["name"])}, MI</a></h3><p>{esc(x["cat"])}</p></div>' for x in SERVICES)
     faqs=expanded_location_faqs(loc); prof=town_profile(loc)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Service area \u00b7 {esc(loc["zips"])}</p>
-<h1>Plumber in {esc(loc["name"])}, MI</h1><p>{esc(loc["intro"])}</p>
-<div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img(ikey,"photo",eager=True)}</div>
-</div></section>
-<section class="section"><div class="wrap narrow"><h2>Plumber in {esc(loc["name"])}, MI: local considerations</h2><p>{esc(loc["local"])}</p>
+    quick="".join(f'<li><a href="/service-areas/{loc["slug"]}/{x["slug"]}">{esc(x["name"])} in {esc(loc["name"])}, MI</a></li>' for x in SERVICES[:8])
+    quick+=f'<li><a href="/service-areas">All service areas</a></li><li><a href="/">Plumber in Highland, MI</a></li>'
+    second="well" if ikey!="well" else "lake"
+    body=page_hero(f"Service area · {loc['zips']}",f"Plumber in {loc['name']}, MI",f"<p>{esc(loc['intro'])}</p>",ikey,place=f"{loc['name']}, MI · {loc['zips']}")
+    body+=layout_open()+f'''
+<div class="block-card"><h2>{icon("pin")}Plumber in {esc(loc["name"])}, MI: local considerations</h2><p>{esc(loc["local"])}</p>
 <h3>Housing and water systems in {esc(loc["name"])}</h3>
-<p>{esc(loc["name"])} housing includes {esc(prof["housing"])}, with {esc(prof["water"])}. Homeowners searching for a plumber near {esc(loc["name"])}, MI can call {PHONE} for a free quote conversation, with no cost to call this free referral service.</p>
-<h2>Common plumbing problems in {esc(loc["name"])}, MI</h2>{bullets(problems)}
+<p>{esc(loc["name"])} housing includes {esc(prof["housing"])}, with {esc(prof["water"])}. Homeowners searching for a plumber near {esc(loc["name"])}, MI can call {PHONE} for a free quote conversation, with no cost to call this free referral service.</p></div>
+<div class="block-card"><h2>{icon("alert")}Common plumbing problems in {esc(loc["name"])}, MI</h2>{checklist(problems)}
 <h3>Local risk factors</h3>
-<p>Recurring local risk factors include {esc(prof["risk"])}. Mentioning foundation type, water supply, septic or sewer setup and seasonal use during the first call helps an independent contractor scope work accurately.</p>
-<h2>Free quote requests in {esc(loc["name"])}, MI</h2>
-<p>Homeowners can request a free estimate in writing and compare scope, materials, permits, timeline and warranty terms across independent contractors. Pricing for work is set by the contractor, and availability in {esc(loc["name"])} ({esc(loc["zips"])}) varies by contractor.</p>
+<p>Recurring local risk factors include {esc(prof["risk"])}. Mentioning foundation type, water supply, septic or sewer setup and seasonal use during the first call helps an independent contractor scope work accurately.</p></div>
+{figure_block(second,f"Plumbing for {loc['name']}, MI homes.")}
+<div class="block-card"><h2>{icon("tag")}Free quote requests in {esc(loc["name"])}, MI</h2>
+<p>Homeowners can request a free estimate in writing and compare scope, materials, permits, timeline and warranty terms across independent contractors. Pricing for work is set by the contractor, and availability in {esc(loc["name"])} ({esc(loc["zips"])}) varies by contractor.</p></div>
 {questions_block("plumbing work",loc["name"]+", MI")}
-<p>Before hiring anyone, read the <a href="/hiring-guide">hiring guide</a> on verifying Michigan licences, insurance and permits. Highland remains the primary focus, see the <a href="/">Highland homepage</a> and all <a href="/service-areas">service areas</a>.</p></div></section>
-{why_section(compact=True)}
-<section class="section alt"><div class="wrap"><h2>All plumbing services in {esc(loc["name"])}, MI</h2><p class="sec-intro">Every service below has a dedicated {esc(loc["name"])} page with local considerations, cost factors and frequently asked questions.</p>
+<div class="callout"><h2>Before hiring in {esc(loc["name"])}, MI</h2>
+<p>Before hiring anyone, read the <a href="/hiring-guide">hiring guide</a> on verifying Michigan licences, insurance and permits. Highland remains the primary focus, see the <a href="/">Highland homepage</a> and all <a href="/service-areas">service areas</a>.</p></div>
+'''
+    body+=layout_close(sidebar(f"Popular services in {loc['name']}, MI",quick))
+    body+=why_section(compact=True)
+    body+=f'''<section class="section alt"><div class="wrap"><div class="sec-head"><p class="eyebrow">All services · {esc(loc["name"])}, MI</p><h2>All plumbing services in {esc(loc["name"])}, MI</h2></div>
+<p class="sec-intro">Every service below has a dedicated {esc(loc["name"])} page with local considerations, cost factors and frequently asked questions.</p>
 <div class="grid">{svc_cards}</div>
-<h2>Other service areas</h2>{all_locations_links(current=loc["slug"])}</div></section>
-{faq_html(faqs)}{cta(f"Have a plumbing project in {loc['name']}?")}'''
+<h2 style="margin-top:44px">Other service areas</h2>{all_locations_links(current=loc["slug"])}</div></section>'''
+    body+=faq_html(faqs)+map_section(loc["name"],loc["zips"])+cta(f"Have a plumbing project in {loc['name']}?")
     page(path,f"service-areas/{loc['slug']}.html",f"Plumber in {loc['name']}, MI | Free Quote Referrals",
       f"Plumber in {loc['name']}, MI ({loc['zips']}): connect with an independent contractor for 21 plumbing services. Call {PHONE} for a free quote. Free referral service, no cost to call.",
       f"Plumber in {loc['name']}, MI",body,faqs=faqs,
@@ -974,10 +1169,8 @@ def areas_hub():
           ("Who performs plumbing work in these towns?","Independent contractors perform and manage all work. Pro Plumber is a free referral service and connection service, so licence, insurance and permits should be verified before hiring.")]
     towns='<div class="town-card"><a href="/">Plumber in Highland, MI</a><p>Primary area \u00b7 48356, 48357</p></div>' + "".join(
         f'<div class="town-card"><a href="/service-areas/{l["slug"]}">Plumber in {esc(l["name"])}, MI</a><p>{esc(l["zips"])}</p></div>' for l in LOCATIONS)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Service areas</p><h1>Plumber Service Areas Near Highland, MI</h1>
-<p>The focus is Highland, MI. Independent contractors may also serve the nearby communities below, call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check availability for your ZIP code.</p>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img("lake","photo",eager=True)}</div></div></section>
+    body=page_hero("Service areas","Plumber Service Areas Near Highland, MI",f"<p>The focus is Highland, MI. Independent contractors may also serve the nearby communities below, call {PHONE} to check availability for your ZIP code.</p>","lake")
+    body+=f'''
 <section class="section"><div class="wrap">
 <h2>Highland Township, primary area</h2>
 <p class="narrow">Highland is a charter township in western Oakland County, including ZIP codes <strong>48356</strong> and <strong>48357</strong>, and communities such as Highland, East Highland, West Highland, Clyde and Hickory Ridge. Many homes rely on private wells and septic systems, and lakefront and seasonal properties are common. Start on the <a href="/">Highland homepage</a>.</p>
@@ -998,7 +1191,7 @@ def areas_hub():
 <ul><li>Building permits: <a href="https://www.highlandtwp.net" rel="noopener">Highland Township</a>, 205 N. John Street, (248) 887-3791, extension 8.</li>
 <li>Septic permits: <a href="https://www.oakgov.com" rel="noopener">Oakland County Health Division</a>, 248-858-1280.</li></ul>
 </div></div></section>
-{why_section(compact=True)}{faq_html(faqs)}{cta()}'''
+{why_section(compact=True)}{faq_html(faqs)}{map_section('Highland')}{cta()}'''
     page("/service-areas","service-areas.html","Plumber Service Areas Near Highland, MI | Free Quote Referrals",
       f"Plumber service areas near Highland, MI (48356, 48357), plus White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom. Call {PHONE} for a free quote.",
       "Plumbing service areas near Highland, MI",body,faqs=faqs,crumbs=[("Home","/"),("Service Areas","/service-areas")],og_image="lake")
@@ -1062,25 +1255,29 @@ def guide_faqs(g):
 def guide_page(g):
     slug,title,meta,paras,related=g; path=f"/resources/{slug}"; ikey=GUIDE_IMAGE.get(slug,"lake"); faqs=guide_faqs(g)
     rel="".join(f'<li><a href="/services/{r}">{BY_SLUG[r]["name"]}</a></li>' for r in related)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Resources · Highland, MI</p><h1>{esc(title)}</h1><p>{esc(meta)}</p>
-<p class="disclosure">{DISCLOSURE}</p>
-<div class="page-hero-img">{img(ikey,"photo",eager=True)}</div></div></section>
-<section class="section"><div class="wrap narrow">
+    quick="".join(f'<li><a href="/services/{r}">{BY_SLUG[r]["name"]} in Highland, MI</a></li>' for r in related)
+    quick+='<li><a href="/resources">All plumbing guides</a></li><li><a href="/hiring-guide">Hiring guide</a></li>'
+    second="lake" if ikey!="lake" else "hero"
+    body=page_hero("Resources · Highland, MI",title,f"<p>{esc(meta)}</p>",ikey)
+    body+=layout_open()+f'''
 <p><em>By the Pro Plumber Editorial Team. Last updated December 30, 2026. General information only, see the <a href="/editorial-policy">editorial policy</a> and <a href="/disclaimer">disclaimer</a>.</em></p>
-<h2>Highland, MI guide: key points for homeowners</h2>
-{''.join(f"<p>{esc(p)}</p>" for p in paras)}
-<h2>What Highland homeowners should check first</h2>
+<div class="block-card"><h2>{icon("doc")}Highland, MI guide: key points for homeowners</h2>
+{''.join(f"<p>{esc(p)}</p>" for p in paras)}</div>
+{figure_block(second,"Highland, MI homes and plumbing systems.")}
+<div class="block-card"><h2>{icon("check")}What Highland homeowners should check first</h2>
 <h3>System type and property details</h3>
 <p>Private well or municipal water, septic or sewer service, foundation type, home age and seasonal use all change the correct plumbing scope in Highland Township. Noting those details before calling helps an independent contractor give a useful free estimate.</p>
 <h3>Safety and permit considerations</h3>
 <p>Gas smell means leaving the home and calling the utility or 911. Flooding near electrical equipment calls for caution and main valve shutoff. Digging requires a MISS DIG 811 call, and permits should be confirmed with Highland Township or Oakland County where septic work is involved.</p>
-<h2>Cost factors and free quote conversations</h2>
+</div><div class="block-card"><h2>{icon("tag")}Cost factors and free quote conversations</h2>
 <p>Access, hidden damage, materials, specialist credentials, permits and restoration work drive cost. Homeowners can call {PHONE} for a free quote conversation, with no cost to call this free referral service, then compare free estimate documents on scope and warranty terms.</p>
 <h3>Questions to ask an independent contractor</h3>
-<p>Ask for licence number, insurance certificate, permit plan, written scope, payment schedule and warranty terms. The <a href="/hiring-guide">hiring guide</a> explains verification through Michigan LARA step by step.</p>
-<h2>Related plumbing services in Highland, MI</h2><ul>{rel}</ul>
-<p>Questions about a specific home? Call <a href="{TEL}">{PHONE}</a> for a free quote and to check contractor availability.</p>
-</div></section>{faq_html(faqs)}{cta()}'''
+<p>Ask for licence number, insurance certificate, permit plan, written scope, payment schedule and warranty terms. The <a href="/hiring-guide">hiring guide</a> explains verification through Michigan LARA step by step.</p></div>
+<div class="block-card"><h2>{icon("tool")}Related plumbing services in Highland, MI</h2><ul class="link-cloud">{rel}</ul>
+<p>Questions about a specific home? Call <a href="{TEL}">{PHONE}</a> for a free quote and to check contractor availability.</p></div>
+'''
+    body+=layout_close(sidebar("Related services",quick))
+    body+=faq_html(faqs)+map_section("Highland")+cta()
     extra={"@type":"Article","@id":BASE+path+"#article","headline":title,"description":meta,
       "author":{"@type":"Organization","name":"Pro Plumber Editorial Team"},
       "publisher":{"@id":BASE+"/#organization"},"datePublished":"2026-12-30","dateModified":"2026-12-30",
@@ -1088,10 +1285,9 @@ def guide_page(g):
     page(path,f"resources/{slug}.html",f"{title} | Pro Plumber",meta,title,body,extra=extra,faqs=faqs,ogtype="article",
          crumbs=[("Home","/"),("Resources","/resources"),(title,path)],og_image=ikey)
 def resources_hub():
-    cards="".join(f'<div class="card"><h3><a href="/resources/{g[0]}">{esc(g[1])}</a></h3><p>{esc(g[2])}</p></div>' for g in GUIDES)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Resources</p><h1>Plumbing Resources for Highland, MI Homeowners</h1>
-<p>Practical guides written for Highland's lake homes, private wells and septic systems, plus official sources worth bookmarking. Call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> to check contractor availability.</p>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
+    cards="".join(f'<div class="card"><div class="card-img">{img(GUIDE_IMAGE.get(g[0],"lake"))}</div><h3><a href="/resources/{g[0]}">{esc(g[1])}</a></h3><p>{esc(g[2])}</p></div>' for g in GUIDES)
+    body=page_hero("Resources · Highland, MI","Plumbing Resources for Highland, MI Homeowners",f"<p>Practical guides written for Highland lake homes, private wells and septic systems, plus official sources worth bookmarking. Call {PHONE} to check contractor availability.</p>","lake")
+    body+=f'''
 <section class="section"><div class="wrap"><h2>Guides</h2><div class="grid">{cards}</div>
 <div class="narrow" style="margin-top:40px"><h2>Official sources</h2><ul>
 <li><a href="https://www.michigan.gov/lara" rel="noopener">Michigan LARA</a>: plumbing licence lookup and licensing information.</li>
@@ -1107,25 +1303,25 @@ def resources_hub():
 <p>Seasonal properties, crawl spaces and lake cottages face frozen pipes, sump pump load during snowmelt, and spring start-up damage. Prevention checklists cost far less than burst pipe repair.</p>
 <h3>Free quote requests after reading a guide</h3>
 <p>Homeowners can call {PHONE} for a free quote conversation and ask an independent contractor for a free estimate in writing. There is no cost to call this free referral service.</p>
-</div></div></section>{faq_html(GENERIC_FAQS)}{cta()}'''
+</div></div></section>{faq_html(GENERIC_FAQS)}{map_section('Highland')}{cta()}'''
     page("/resources","resources.html","Plumbing Resources for Highland, MI | Free Quote Referrals",
       f"Plumbing guides on frozen pipes, drains, wells, septic care and sump pumps for Highland, MI homes. Call {PHONE} for a free quote. Free referral service, no cost to call.",
       "Plumbing resources hub, Highland, MI",body,faqs=GENERIC_FAQS,crumbs=[("Home","/"),("Resources","/resources")])
 
-def simple(path,file,title,meta,intent,heading,intro,sections,faqs=None,crumb_name=None):
-    secs="".join(f"<h2>{esc(h)}</h2>"+(b if b.strip().startswith("<") else f"<p>{esc(b)}</p>") for h,b in sections)
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Pro Plumber · Highland, MI</p><h1>{esc(heading)}</h1><p>{esc(intro)}</p>
-<div class="cta-row"><a class="btn" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost" href="/contact">Request a callback</a></div>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section"><div class="wrap narrow">{secs}
-<h2>Free quote requests in Highland, MI</h2>
+def simple(path,file,title,meta,intent,heading,intro,sections,faqs=None,crumb_name=None,map_town=None,hero_image="lake"):
+    secs="".join(f'<div class="block-card"><h2>{icon("doc")}{esc(h)}</h2>'+(b if b.strip().startswith("<") else f"<p>{esc(b)}</p>")+"</div>" for h,b in sections)
+    quick='<li><a href="/services">All plumbing services</a></li><li><a href="/service-areas">Service areas</a></li><li><a href="/resources">Plumbing guides</a></li><li><a href="/hiring-guide">Hiring guide</a></li><li><a href="/faq">FAQs</a></li><li><a href="/contact">Contact</a></li>'
+    body=page_hero("Pro Plumber · Highland, MI",heading,f"<p>{esc(intro)}</p>",hero_image)
+    body+=layout_open()+f'''{secs}
+<div class="block-card"><h2>{icon("tag")}Free quote requests in Highland, MI</h2>
 <p>Homeowners can call {PHONE} for a free quote conversation and ask an independent contractor for a free estimate in writing. There is no cost to call this free referral service, and availability varies by contractor and area.</p>
 <h3>Details that help during the first call</h3>
 <p>Problem description, ZIP code, water supply, septic or sewer setup, foundation type and seasonal use all help an independent contractor scope plumbing work accurately.</p>
 <h3>Verification before hiring</h3>
-<p>Licence, insurance, permits, written scope, payment schedule and warranty terms should be verified before hiring. The <a href="/hiring-guide">hiring guide</a> covers Michigan LARA lookup and Highland Township permit checks.</p>
-</div></section>
-{faq_html(faqs) if faqs else ""}{cta()}'''
+<p>Licence, insurance, permits, written scope, payment schedule and warranty terms should be verified before hiring. The <a href="/hiring-guide">hiring guide</a> covers Michigan LARA lookup and Highland Township permit checks.</p></div>
+'''
+    body+=layout_close(sidebar("Helpful links",quick))
+    body+=(faq_html(faqs) if faqs else "")+(map_section(map_town) if map_town else "")+cta()
     page(path,file,title,meta,intent,body,faqs=faqs,crumbs=[("Home","/"),(crumb_name or heading,path)])
 GENERIC_FAQS=[
  ("Is Pro Plumber a plumbing company?","No. Pro Plumber is a free referral service and connection service. Independent contractors perform and manage all plumbing work, and licence, insurance and permit plans should be verified before hiring."),
@@ -1145,10 +1341,9 @@ def static_pages():
        ("How the referral process works","<h3>Step 1: Describe the project</h3><p>Call (248) 607-7949 or request a callback, noting the problem, ZIP code, and whether the home uses a private well or septic system.</p><h3>Step 2: Talk with an independent contractor</h3><p>Discuss scope, pricing basis and schedule directly with an available contractor, and ask for a free estimate in writing.</p><h3>Step 3: Verify, then decide</h3><p>Check licence, insurance and written scope before agreeing to anything. The hiring decision stays with the homeowner.</p>"),
        ("Areas covered","Highland, MI (48356 and 48357) is the primary area. Dedicated pages also cover White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom, with a separate page for every service in every town. Availability varies by contractor and area."),
        ("How to make contact",f"Call {PHONE} for a free quote, or use the contact page to request a callback. Availability varies by contractor and area, so calling to check the ZIP code is the fastest route.")],
-      faqs=GENERIC_FAQS,crumb_name="About This Service")
-    body=f'''<section class="page-hero"><div class="wrap"><p class="eyebrow">Contact · Highland, MI</p><h1>Contact a Plumber Referral Service in Highland, MI</h1>
-<p>Call <a href="{TEL}" style="color:#ffb27a"><strong>{PHONE}</strong></a> for a free quote and to check availability, or request a callback below. This is a free referral service with no cost to call.</p>
-<p class="disclosure">{DISCLOSURE}</p></div></section>
+      faqs=GENERIC_FAQS,crumb_name="About This Service",map_town="Highland",hero_image="why")
+    body=page_hero("Contact · Highland, MI","Contact a Plumber Referral Service in Highland, MI",f"<p>Call {PHONE} for a free quote and to check availability, or request a callback below. This is a free referral service with no cost to call.</p>","why")
+    body+=f'''
 <section class="section"><div class="wrap narrow"><h2>Request a callback for a free estimate</h2>
 <p>Share the project details below and an independent contractor may follow up about scope and pricing. A free estimate conversation helps homeowners compare written scopes before hiring anyone.</p>{form_html()}
 <h2>Before calling about a plumbing problem</h2>
@@ -1165,7 +1360,7 @@ def static_pages():
 <p>Emergency plumbing, drain cleaning, water heater repair and installation, burst pipe repair, sump pumps, well pump and pressure tank work, leak detection, repiping, fixtures, water treatment, gas line work and outdoor seasonal plumbing each have a dedicated Highland, MI page, plus matching pages for nine nearby towns.</p>
 {all_services_links()}
 <p>Read the <a href="/hiring-guide">hiring guide</a> for licence, insurance and permit checks before hiring any contractor.</p></div></section>
-{faq_html(GENERIC_FAQS)}{cta()}'''
+{faq_html(GENERIC_FAQS)}{map_section('Highland')}{cta()}'''
     page("/contact","contact.html","Contact | Plumber Referral Service in Highland, MI",
       f"Call {PHONE} for a free quote or request a callback for plumbing projects in Highland, MI. Free referral service, no cost to call. Independent contractors do the work.",
       "Contact plumber referral service, Highland, MI",body,faqs=GENERIC_FAQS,crumbs=[("Home","/"),("Contact","/contact")])
@@ -1180,7 +1375,7 @@ def static_pages():
       [("Start with the hiring guide","Most expensive plumbing mistakes happen before work begins: unverified licences, missing permits and vague verbal scopes. The <a href=\"/hiring-guide\">hiring guide</a> covers each check step by step, including Michigan LARA licence lookup, insurance certificates and Highland Township permits."),
        ("Local guides for Highland homes","Frozen pipes, drain problems, low well pressure, water heaters, hidden leaks, sump pumps and septic-safe drain care each have a dedicated guide in <a href=\"/resources\">resources</a>, written for lake homes, private wells and septic systems."),
        ("Free quote and free estimate requests","Calling (248) 607-7949 costs nothing, and homeowners can ask an independent contractor for a free quote and a free estimate in writing. Pricing for work itself is set by the contractor, so written scopes matter more than verbal figures."),
-       ("Service areas","Highland, MI is the primary area, with dedicated pages for White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom, plus a page for every service in every town. Availability varies by contractor.")],faqs=faqs,crumb_name="FAQs")
+       ("Service areas","Highland, MI is the primary area, with dedicated pages for White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom, plus a page for every service in every town. Availability varies by contractor.")],faqs=faqs,crumb_name="FAQs",map_town="Highland")
     simple("/hiring-guide","hiring-guide.html","Contractor Verification and Hiring Guide | Highland, MI",
       "How to verify a Michigan plumbing licence, insurance and permits in Highland Township before hiring an independent contractor. Call (248) 607-7949 for a free quote.",
       "Hiring guide, Highland, MI","Contractor Verification and Hiring Guide",
@@ -1192,7 +1387,7 @@ def static_pages():
        ("5. Questions to ask before hiring","<ul><li>Who will be on site, and will subcontractors be involved?</li><li>Has the contractor worked on well-connected or septic-connected homes?</li><li>What happens if hidden damage is found after opening a wall or floor?</li><li>How is pricing set, and what could change the final figure?</li><li>What warranty terms apply to labour and parts, in writing?</li></ul>"),
        ("Warning signs","<p>No licence number or reluctance to share one, pressure to decide immediately, cash-only demands, full payment upfront, and vague or missing written agreements all justify walking away and calling another contractor.</p>"),
        ("Safety basics for Highland homes","<p>Know the location of the main water valve. Call MISS DIG 811 before any digging. Leave the home if a gas smell is present, then call the utility or 911. Never mix drain-cleaning chemicals. Seasonal and lake homes deserve a written winterising checklist.</p>")],
-      faqs=GENERIC_FAQS,crumb_name="Hiring Guide")
+      faqs=GENERIC_FAQS,crumb_name="Hiring Guide",map_town="Highland",hero_image="hero")
     simple("/editorial-policy","editorial-policy.html","Editorial Policy | Pro Plumber Highland, MI",
       "How plumbing guides for Highland, MI homeowners are researched, sourced and corrected, without invented credentials or reviews.",
       "Editorial policy","Editorial Policy",

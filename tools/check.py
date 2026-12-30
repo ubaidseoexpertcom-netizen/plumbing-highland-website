@@ -140,6 +140,18 @@ for f in html_files:
         elif rel in ("services.html", "service-areas.html", "resources.html"): minimum = 700
         else: minimum = 500
         if wc < minimum: errors.append(f"{rel}: {wc} visible words (minimum {minimum})")
+    # map embed: correct town query on all pages except legal/policy + 404
+    TOWN_NAMES = {"white-lake-mi":"White+Lake","milford-mi":"Milford","commerce-township-mi":"Commerce+Township",
+      "hartland-mi":"Hartland","holly-mi":"Holly","waterford-mi":"Waterford","davisburg-mi":"Davisburg",
+      "fenton-mi":"Fenton","wixom-mi":"Wixom"}
+    NO_MAP = {"404.html","editorial-policy.html","review-testimonial-policy.html","privacy-policy.html","terms.html","disclaimer.html"}
+    if rel not in NO_MAP:
+        m_town = re.match(r"service-areas/([^/]+)(?:/[^/]+)?\.html", rel)
+        expected = TOWN_NAMES[m_town.group(1)] if m_town else "Highland"
+        if f'src="https://www.google.com/maps?q={expected}%2C+MI&output=embed"' not in text:
+            errors.append(f"{rel}: map iframe missing or wrong town (expected {expected}, MI)")
+        if 'loading="lazy"' not in text or "Map of " not in text:
+            errors.append(f"{rel}: map iframe missing lazy loading or title")
     if 'name="robots" content="noindex' not in text:
         indexable.append(canon)
 
