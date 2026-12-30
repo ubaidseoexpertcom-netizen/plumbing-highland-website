@@ -27,10 +27,12 @@ hosting must serve the clean form (see below).
   consistent titles, meta, canonicals, schema, internal links). Generated HTML
   is committed in this folder; no build step or dependencies are needed to host it.
 - Checker: `tools/check.py`. Keyword map: `docs/keyword-map.md`.
-- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and eight
+- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and twelve
   photos in `assets/images/` as SVG files with embedded WebP (so text-only
   GitHub pushes deploy images too), lazy-loaded except heroes. Photos are illustrative and labelled as such in the
-  footer/disclaimer. No external fonts or requests.
+  footer/disclaimer. No external fonts; the only external embed is a lazy-loaded
+  Google Maps iframe (no API key) near the end of location-relevant pages:
+  Highland pages show Highland, MI and town/combo pages show that town, MI.
 - Pages (239 indexable + 404): homepage (Highland primary, no duplicate
   `/plumber-highland-mi`) with hero image, trust bar and a "Why Homeowners
   Start With This Free Referral Service" section; `/services` hub + 21
