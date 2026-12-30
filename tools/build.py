@@ -34,21 +34,40 @@ WHY_POINTS=[
  ("Clear written-scope advice","Scope, materials, timeline, payment schedule and warranty terms in writing \u2014 before work begins, not after."),
  ("Highland + nearby towns","Highland is our primary focus, with White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom pages linked on this site. Availability varies by contractor."),
 ]
+WHY_ICONS=[
+ '<path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4M9 7h6"/>',
+ '<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l3 3"/>',
+ '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+]
+def why_icon(i):
+    return ('<span class="why-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" '
+            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg></span>' % WHY_ICONS[i])
 def why_section(compact=False):
     if compact:
-        pts="".join('<li><strong>%s.</strong> %s</li>' % (esc(t),esc(d)) for t,d in WHY_POINTS[:4])
-        return ('<section class="section why-strip"><div class="wrap narrow"><h2>Why Choose Us</h2>'
-                '<ul class="why-list">%s</ul><p><a href="/#why-choose-us">More reasons homeowners start here</a>'
-                ' \u00b7 Call <a href="%s">%s</a></p></div></section>' % (pts,TEL,PHONE))
-    cards="".join('<div class="card why-card"><h3>%s</h3><p>%s</p></div>' % (esc(t),esc(d)) for t,d in WHY_POINTS)
-    return ('<section class="section alt" id="why-choose-us"><div class="wrap">'
-            '<p class="eyebrow">Why homeowners start here</p><h2>Why Choose Us</h2>'
-            '<div class="split"><div>%s<p class="caption">Photos on this site are illustrative.</p></div>'
+        cards="".join('<div class="why-mini">%s<div><h3>%s</h3><p>%s</p></div></div>' % (why_icon(i),esc(t),esc(d))
+                      for i,(t,d) in enumerate(WHY_POINTS[:4]))
+        return ('<section class="section why-strip"><div class="wrap">'
+                '<div class="sec-head"><p class="eyebrow">Why homeowners start here</p><h2>Why Choose Us</h2></div>'
+                '<div class="why-mini-grid">%s</div>'
+                '<p class="why-strip-cta"><a class="btn btn-outline" href="/#why-choose-us">More reasons homeowners start here</a> '
+                '<a class="btn" href="%s">Call %s</a></p></div></section>' % (cards,TEL,PHONE))
+    cards="".join('<div class="card why-card">%s<h3>%s</h3><p>%s</p></div>' % (why_icon(i),esc(t),esc(d))
+                  for i,(t,d) in enumerate(WHY_POINTS))
+    return ('<section class="section alt why-band" id="why-choose-us"><div class="wrap">'
+            '<div class="sec-head"><p class="eyebrow">Why homeowners start here</p><h2>Why Choose Us</h2>'
+            '<p class="sec-sub">A Highland-first connection service built around wells, septic systems, lake homes and frozen-pipe country \u2014 honest about what we do, and what independent contractors do.</p></div>'
+            '<div class="why-layout"><figure class="why-media">%s'
+            '<figcaption class="why-overlay"><span class="why-chip">Highland, MI \u00b7 48356 / 48357</span>'
+            '<span class="why-chip">21 services \u00b7 9 nearby towns</span>'
+            '<span class="why-caption">Photos on this site are illustrative.</span></figcaption></figure>'
             '<div class="grid why-grid">%s</div></div>'
-            '<div class="cta-row"><a class="btn" href="%s">Call %s</a>'
-            '<a class="btn btn-outline" href="/hiring-guide">Read the hiring guide</a></div>'
+            '<div class="cta-row why-cta"><a class="btn btn-lg" href="%s">Call %s</a>'
+            '<a class="btn btn-outline btn-lg" href="/hiring-guide">Read the hiring guide</a></div>'
             '<p class="disclosure">%s</p></div></section>'
-            % (img("hero","photo tall"),cards,TEL,PHONE,DISCLOSURE))
+            % (img("hero","photo why-img"),cards,TEL,PHONE,DISCLOSURE))
 def all_services_links():
     return '<ul class="link-cloud">' + "".join(
         '<li><a href="/services/%s">%s</a></li>' % (x["slug"],esc(x["name"])) for x in SERVICES) + '</ul>'
@@ -119,11 +138,11 @@ def footer():
 FOOTER_SERVICES=[("emergency-plumber","Emergency plumber"),("drain-cleaning","Drain cleaning"),("water-heater-repair","Water heater repair"),("burst-pipe-repair","Burst pipe repair"),("sump-pump","Sump pumps"),("well-pump-and-pressure-tank","Well pump & pressure tank"),("leak-detection","Leak detection"),("gas-line-services","Gas line services")]
 def cta(heading="Have a plumbing project in Highland?"):
     return f'''<section class="cta-band"><div class="wrap"><h2>{heading}</h2>
-<p>Call <a href="{TEL}"><strong>{PHONE}</strong></a> to check availability, or <a href="/contact">request a callback</a>.</p>
+<p class="cta-sub">Call to check availability, or request a callback and describe the project.</p><div class="cta-row cta-center"><a class="btn btn-lg" href="{TEL}">Call {PHONE}</a><a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a></div>
 <p class="disclosure">{DISCLOSURE}</p></div></section>'''
 def faq_html(faqs):
     items="".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q,a in faqs)
-    return f'<section class="section"><div class="wrap narrow"><h2>Frequently asked questions</h2>{items}</div></section>'
+    return f'<section class="section faq-band"><div class="wrap narrow"><div class="sec-head"><p class="eyebrow">Good to know</p><h2>Frequently asked questions</h2></div>{items}</div></section>'
 def form_html():
     opts="".join("<option>%s</option>" % esc(x["name"]) for x in SERVICES)+"<option>Other plumbing project</option>"
     return f'''<form class="lead-form" id="lead-form" novalidate>
@@ -206,6 +225,83 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);pad
 .page-hero-img{margin-top:26px}.page-hero-img img{aspect-ratio:1600/760;max-height:380px}
 .foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}
 @media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}.link-cloud{columns:2}.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* ===== Section polish v2 ===== */
+.section{padding:72px 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-head .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.sec-head .eyebrow::before{content:"";width:38px;height:3px;border-radius:2px;background:var(--orange);flex:none}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0 0 10px;letter-spacing:-.01em}
+.sec-sub,.sec-intro{color:var(--muted);font-size:1.05rem;margin:0}
+.sec-intro{margin:-18px 0 28px;max-width:760px}
+.sec-head-light h2{color:#fff}.sec-head-light .sec-sub{color:#cfe0f0}
+.eyebrow-red{color:#ffb27a}
+.btn-lg{padding:16px 30px;font-size:1.08rem;box-shadow:0 10px 26px rgba(249,115,22,.35)}
+.btn{transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+/* Why Choose Us */
+.why-band{background:linear-gradient(180deg,#eef3f8,#f8fafc)}
+.why-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:stretch}
+.why-media{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 22px 50px rgba(10,37,64,.22);min-height:420px}
+.why-media .why-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.why-overlay{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(180deg,transparent,rgba(7,26,46,.88))}
+.why-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:800;font-size:.85rem;padding:6px 13px;border-radius:999px;backdrop-filter:blur(4px)}
+.why-caption{width:100%;color:#c7d6e6;font-size:.8rem}
+.why-grid{gap:18px;align-content:stretch}
+.why-card{border:1px solid var(--line);border-top:0;padding:26px 24px;background:linear-gradient(180deg,#fff,#fbfcfe);box-shadow:0 6px 22px rgba(10,37,64,.07)}
+.why-card h3{font-size:1.12rem;margin:14px 0 8px;color:var(--navy)}
+.why-card p{margin:0;color:var(--muted);font-size:.98rem}
+.why-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--orange),var(--copper));box-shadow:0 8px 20px rgba(249,115,22,.35)}
+.why-card:nth-child(even) .why-icon{background:linear-gradient(135deg,var(--navy2),var(--navy));box-shadow:0 8px 20px rgba(10,37,64,.3)}
+.why-cta{margin-top:34px}
+.why-strip{background:linear-gradient(180deg,#eef3f8,#f8fafc)}
+.why-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.why-mini{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 22px rgba(10,37,64,.06);transition:transform .15s ease,box-shadow .15s ease}
+.why-mini:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(10,37,64,.13)}
+.why-mini .why-icon{width:46px;height:46px;flex:none}
+.why-mini h3{margin:2px 0 6px;font-size:1.02rem;color:var(--navy)}
+.why-mini p{margin:0;color:var(--muted);font-size:.94rem}
+.why-strip-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+/* Emergency band */
+.emergency-band{background:linear-gradient(135deg,#071a2e 0%,var(--navy) 55%,#5c1a10 130%);color:#fff;padding:76px 0;position:relative;overflow:hidden}
+.emergency-band::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 300px at 85% -60px,rgba(249,115,22,.32),transparent 65%)}
+.emergency-band .wrap{position:relative}
+.em-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
+.em-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-top:4px solid var(--orange);border-radius:var(--radius);padding:26px 22px;backdrop-filter:blur(3px);transition:transform .15s ease,background .15s ease}
+.em-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.11)}
+.em-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:1.15rem;box-shadow:0 8px 20px rgba(249,115,22,.45)}
+.em-card h3{color:#fff;margin:16px 0 8px;font-size:1.12rem}
+.em-card p{margin:0;color:#d7e5f2;font-size:.97rem}
+.em-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:36px}
+.em-chip{color:#fff;text-decoration:none;font-weight:800;border:2px solid rgba(255,255,255,.55);padding:13px 20px;border-radius:999px;transition:background .15s ease,border-color .15s ease}
+.em-chip:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.em-note{color:#b9cbdd;font-size:.9rem;margin-top:22px;max-width:820px}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}70%{box-shadow:0 0 0 16px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
+.btn-pulse{animation:pulse-ring 2.2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.btn-pulse{animation:none}.card,.btn,.em-card,.why-mini{transition:none}}
+/* Cards, towns, steps, FAQ, CTA */
+.card h3{color:var(--navy)}
+.town-card{transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 4px 16px rgba(10,37,64,.05)}
+.town-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,37,64,.13)}
+.town-card p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.steps{position:relative;gap:22px}
+.step{position:relative;padding:30px 26px;box-shadow:0 6px 22px rgba(10,37,64,.06)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;font-weight:900;font-size:1.2rem;box-shadow:0 8px 20px rgba(10,37,64,.28)}
+.step h3{color:var(--navy);margin:16px 0 8px}
+.step p{margin:0;color:var(--muted)}
+@media(min-width:901px){.steps::before{content:"";position:absolute;top:54px;left:12%;right:12%;border-top:3px dashed #c3d3e2;z-index:0}.step{z-index:1}}
+.faq-band{background:var(--bg)}
+.faq-band details{box-shadow:0 4px 16px rgba(10,37,64,.05);border-radius:14px}
+.faq-band summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-band summary::-webkit-details-marker{display:none}
+.faq-band summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900}
+.faq-band details[open] summary::after{content:"\2212"}
+.faq-band details p{color:var(--muted);margin-bottom:4px}
+.cta-band{background:linear-gradient(135deg,var(--navy) 30%,var(--navy2) 75%,#7a2d0c 140%);padding:72px 0}
+.cta-band h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0 0 10px}
+.cta-sub{color:#dbe8f5;font-size:1.08rem;margin:0}
+.cta-center{justify-content:center;margin:28px 0 6px}
+@media(max-width:900px){.section{padding:52px 0}.why-layout{grid-template-columns:1fr}.why-media{min-height:300px}.emergency-band{padding:56px 0}}
 
 """
 JS=r"""
@@ -537,32 +633,42 @@ def homepage():
 <div class="hero-media">{img("hero","photo",eager=True)}<p class="caption" style="color:#c7d6e6">Photos are illustrative.</p></div>
 </div></section>
 <div class="trust-bar"><div class="wrap"><span>Highland, MI</span><span>\u00b7 Wells &amp; Septic</span><span>\u00b7 Lake Homes</span><span>\u00b7 Frozen-Pipe Country</span><span>\u00b7 Call <a href="{TEL}">{PHONE}</a></span></div></div>
-<section class="section"><div class="wrap"><h2>All plumbing services Highland homes ask about</h2>
-<p>Each contractor decides which work they accept. Every service below links to its own detailed page.</p>
+<section class="section"><div class="wrap"><div class="sec-head"><p class="eyebrow">Plumbing services \u00b7 Highland, MI</p><h2>All plumbing services Highland homes ask about</h2></div>
+<p class="sec-intro">Each contractor decides which work they accept. Every service below links to its own detailed page.</p>
 <div class="grid">{cards}</div></div></section>
 {why_section()}
-<section class="section"><div class="wrap narrow"><h2>Emergency? Limit the damage first</h2>
-<ul><li>Shut off the main water valve if a pipe has burst.</li><li>Keep clear of wet electrical areas; call 911 if anyone is in danger.</li>
-<li>Smell gas? Leave the home, then call your utility or 911.</li><li>Never mix drain-cleaning chemicals.</li>
-<li>Call <a href="{TEL}">{PHONE}</a> to check contractor availability.</li></ul>
-<p><a href="/services/emergency-plumber">Emergency plumber guidance</a> \u00b7 <a href="/services/burst-pipe-repair">Burst and frozen pipe repair</a></p></div></section>
+<section class="emergency-band"><div class="wrap">
+<div class="sec-head sec-head-light"><p class="eyebrow eyebrow-red">Plumbing emergency in Highland, MI</p>
+<h2>Emergency? Limit the damage first</h2>
+<p class="sec-sub">Burst pipe, major leak or sewage backup? Do these four things before you call \u2014 they stop a bad hour becoming a ruined floor.</p></div>
+<div class="em-grid">
+<div class="em-card"><span class="em-num">1</span><h3>Shut off the water</h3><p>Close the main water valve if a pipe has burst. On a well system, switching off power to the pump stops it refilling the line.</p></div>
+<div class="em-card"><span class="em-num">2</span><h3>Stay clear of electrics</h3><p>Keep out of wet electrical areas and standing water near outlets. Call <strong>911</strong> if anyone is in danger.</p></div>
+<div class="em-card"><span class="em-num">3</span><h3>Smell gas? Get out</h3><p>Leave the home first, then call your gas utility or <strong>911</strong> from outside. Do not touch switches or appliances.</p></div>
+<div class="em-card"><span class="em-num">4</span><h3>Never mix chemicals</h3><p>Do not combine drain-cleaning chemicals or pour them into a backed-up drain \u2014 the reaction can injure you and damage pipes.</p></div>
+</div>
+<div class="em-cta"><a class="btn btn-lg btn-pulse" href="{TEL}">Call {PHONE}</a>
+<a class="em-chip" href="/services/emergency-plumber">Emergency plumber guidance \u2192</a>
+<a class="em-chip" href="/services/burst-pipe-repair">Burst &amp; frozen pipe repair \u2192</a></div>
+<p class="em-note">Call to check contractor availability. {DISCLOSURE}</p>
+</div></section>
 <section class="section alt"><div class="wrap"><div class="split">
 <div>{img("lake","photo tall")}<p class="caption">A Highland-area lake home. Photo illustrative.</p></div>
-<div><h2>Built for Highland homes: lakes, wells and septic systems</h2>
+<div><div class="sec-head"><p class="eyebrow">Local knowledge</p><h2>Built for Highland homes: lakes, wells and septic systems</h2></div>
 <p>Highland is a rural, lake-heavy township in western Oakland County. Homes range from lakefront cottages and seasonal properties to larger rural lots, and many rely on private wells and septic systems rather than municipal water and sewer. That changes the plumbing: pressure tanks and softeners matter, drain care affects the septic tank, sump pumps fight snowmelt and high water tables, and crawl-space pipes freeze in hard winters.</p>
 <p>Our <a href="/resources">resources</a> and <a href="/hiring-guide">hiring guide</a> are written for that reality \u2014 including how to verify a Michigan licence through LARA, check insurance, and confirm permits with Highland Township before work starts.</p>
 <p><a href="/services/well-pump-and-pressure-tank">Well pump &amp; pressure tank</a> \u00b7 <a href="/services/sump-pump">Sump pumps</a> \u00b7 <a href="/services/water-softener-and-filtration">Water softener &amp; filtration</a> \u00b7 <a href="/resources/septic-safe-drain-care">Septic-safe drain care</a></p>
 </div></div></div></section>
-<section class="section"><div class="wrap"><h2>How it works</h2><div class="steps">
-<div class="step"><h3>1. Describe the project</h3><p>Call <a href="{TEL}">{PHONE}</a> or request a callback. Note the problem, its location and your ZIP code, and mention if you are on a well or septic system.</p></div>
-<div class="step"><h3>2. Speak with a contractor</h3><p>Discuss the work with an available independent contractor, including scope, pricing basis and schedule.</p></div>
-<div class="step"><h3>3. Verify, then decide</h3><p>Check licence, insurance and written scope before agreeing. You stay in control of who you hire.</p></div></div>
+<section class="section"><div class="wrap"><div class="sec-head"><p class="eyebrow">Simple process</p><h2>How it works</h2></div><div class="steps">
+<div class="step"><span class="step-num">1</span><h3>Describe the project</h3><p>Call <a href="{TEL}">{PHONE}</a> or request a callback. Note the problem, its location and your ZIP code, and mention if you are on a well or septic system.</p></div>
+<div class="step"><span class="step-num">2</span><h3>Speak with a contractor</h3><p>Discuss the work with an available independent contractor, including scope, pricing basis and schedule.</p></div>
+<div class="step"><span class="step-num">3</span><h3>Verify, then decide</h3><p>Check licence, insurance and written scope before agreeing. You stay in control of who you hire.</p></div></div>
 <p class="disclosure">{DISCLOSURE}</p></div></section>
-<section class="section alt"><div class="wrap"><h2>Service areas near Highland, MI</h2>
-<p>Highland is our primary focus. Each nearby town below has its own page with local plumbing considerations \u2014 availability varies by contractor, so call <a href="{TEL}">{PHONE}</a> to check your ZIP code.</p>
+<section class="section alt"><div class="wrap"><div class="sec-head"><p class="eyebrow">Service areas</p><h2>Service areas near Highland, MI</h2></div>
+<p class="sec-intro">Highland is our primary focus. Each nearby town below has its own page with local plumbing considerations \u2014 availability varies by contractor, so call <a href="{TEL}">{PHONE}</a> to check your ZIP code.</p>
 <div class="town-grid">{towns}</div>
 <p><a href="/service-areas">See all service areas</a></p></div></section>
-<section class="section"><div class="wrap narrow"><h2>Request a callback</h2>{form_html()}</div></section>
+<section class="section"><div class="wrap narrow"><div class="sec-head"><p class="eyebrow">Get started</p><h2>Request a callback</h2></div>{form_html()}</div></section>
 {faq_html(HOME_FAQS)}{cta()}'''
     page("/","index.html","Plumbers in Highland, MI | Pro Plumber",
       f"Connect with an independent plumber in Highland, MI for repairs, drains, water heaters, wells and sump pumps. Call {PHONE} to check availability.",
