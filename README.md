@@ -1,4 +1,4 @@
-# Plumbing Highland — plumbinghighland.com
+# Plumbing Highland: plumbinghighland.com
 
 Static redesign/rebuild of the existing Pro Plumber site for Highland, Michigan.
 Rank-and-rent / lead-generation **connection service**: independent contractors
@@ -32,12 +32,12 @@ hosting must serve the clean form (see below).
   drain camera/sump pump, Highland lake home; ~90-220KB each, lazy-loaded
   except the hero). Photos are illustrative and labelled as such in the
   footer/disclaimer. No external fonts or requests.
-- Pages (50 indexable + 404): homepage (Highland primary — no duplicate
+- Pages (50 indexable + 404): homepage (Highland primary, no duplicate
   `/plumber-highland-mi`) with hero image, trust bar and a "Why Choose Us"
   section; `/services` hub + 21 service pages (all linked from homepage,
   hub, footer and every location page); `/service-areas` hub + 9 location
   pages (White Lake, Milford, Commerce Township, Hartland, Holly,
-  Waterford, Davisburg, Fenton, Wixom — all linked from homepage, hub and
+  Waterford, Davisburg, Fenton, Wixom, all linked from homepage, hub and
   footer); `/resources` hub + 7 guides,
   `/about`, `/contact`, `/faq`, `/hiring-guide`, `/editorial-policy`,
   `/review-testimonial-policy`, `/privacy-policy`, `/terms`, `/disclaimer`,
@@ -59,7 +59,7 @@ Hosting requirements at deploy:
    `/about`, `/contact`, `/hiring-guide`, `/editorial-policy`,
    `/review-testimonial-policy`, `/privacy-policy`, `/terms`, `/disclaimer`.
 
-## Lead form (placeholder — action required)
+## Lead form (placeholder, action required)
 
 `assets/site.js` has a single config constant:
 
@@ -76,11 +76,11 @@ While empty, the form does **not** fake success: it tells visitors to call
 - [ ] Confirm lead destination and set `LEAD_FORM_ENDPOINT`; test submission end-to-end.
 - [ ] Confirm who answers (248) 607-7949, answering hours, and whether any
       emergency/after-hours claim can be made. Site currently says only
-      "call to check availability" — no 24/7 claim anywhere.
+      "call to check availability", no 24/7 claim anywhere.
 - [ ] Confirm service-partner coverage per service and town before deploy.
       Location pages for Commerce Township, Hartland, Holly, Waterford,
       Davisburg, Fenton and Wixom were added per user request (2026-12-30)
-      with "availability varies by contractor" wording — partner coverage
+      with "availability varies by contractor" wording, partner coverage
       for each town must still be confirmed before publishing/deploying.
 - [ ] Confirm specialist coverage/credentials: gas, well pump/drilling, septic,
       backflow testing, excavation/trenchless.
@@ -95,6 +95,6 @@ While empty, the form does **not** fake success: it tells visitors to call
       verify real 404, `sitemap.xml`, `robots.txt` on the live domain.
 - [ ] Submit sitemap in Search Console; validate schema (Rich Results Test);
       check mobile layout, popup behaviour and click-to-call on a real phone.
-- [ ] No fake reviews/ratings/address/licence/hours have been added — keep it
+- [ ] No fake reviews/ratings/address/licence/hours have been added, keep it
       that way. Schema is Organization + WebSite + WebPage + Service +
       BreadcrumbList + FAQPage (visible FAQs only) + Article for guides.

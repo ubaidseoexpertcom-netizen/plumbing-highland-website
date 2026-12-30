@@ -45,6 +45,7 @@ for f in html_files:
             errors.append(f"{rel}: canonical not clean form: {canon}")
     if len(h1s) != 1: errors.append(f"{rel}: {len(h1s)} H1s")
     if PHONE not in text: errors.append(f"{rel}: phone missing")
+    if "\u2014" in text: errors.append(f"{rel}: em dash found (site copy must not use em dashes)")
     if "tel:+12486077949" not in text: errors.append(f"{rel}: tel link missing")
     if "connection service" not in text.lower(): errors.append(f"{rel}: disclosure missing")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
