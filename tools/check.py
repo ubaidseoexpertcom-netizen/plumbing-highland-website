@@ -64,9 +64,15 @@ for f in html_files:
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         try: json.loads(block)
         except Exception as e: errors.append(f"{rel}: JSON-LD parse error {e}")
+    # stylesheet/script must carry the cache-busting version query
+    if not re.search(r'href="/assets/style\.css\?v=[^"]+"', text):
+        errors.append(f"{rel}: stylesheet missing cache-busting ?v= version")
+    if not re.search(r'src="/assets/site\.js\?v=[^"]+"', text):
+        errors.append(f"{rel}: script missing cache-busting ?v= version")
     for href in re.findall(r'href="(/[^"#]*)"', text):
-        if href.startswith("/assets/") or href == "/favicon.svg":
-            if not (ROOT/href.strip("/")).exists(): errors.append(f"{rel}: missing asset {href}")
+        href_path = href.split("?", 1)[0]  # strip cache-busting query
+        if href_path.startswith("/assets/") or href_path == "/favicon.svg":
+            if not (ROOT/href_path.strip("/")).exists(): errors.append(f"{rel}: missing asset {href}")
         elif clean_to_file(href) is None:
             errors.append(f"{rel}: broken internal link {href}")
         if href.endswith(".html"): errors.append(f"{rel}: internal link uses .html form {href}")
@@ -76,7 +82,7 @@ for f in html_files:
         srcm = re.search(r'src="([^"]+)"', tag)
         altm = re.search(r'alt="([^"]*)"', tag)
         if not srcm: errors.append(f"{rel}: img without src")
-        elif srcm.group(1).startswith("/assets/") and not (ROOT/srcm.group(1).strip("/")).exists():
+        elif srcm.group(1).startswith("/assets/") and not (ROOT/srcm.group(1).split("?",1)[0].strip("/")).exists():
             errors.append(f"{rel}: missing image {srcm.group(1)}")
         if not altm or not altm.group(1).strip(): errors.append(f"{rel}: img without alt text")
         if 'width="' not in tag or 'height="' not in tag: errors.append(f"{rel}: img without width/height")
