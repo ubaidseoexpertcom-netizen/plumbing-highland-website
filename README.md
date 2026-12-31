@@ -27,6 +27,12 @@ hosting must serve the clean form (see below).
   consistent titles, meta, canonicals, schema, internal links). Generated HTML
   is committed in this folder; no build step or dependencies are needed to host it.
 - Checker: `tools/check.py`. Keyword map: `docs/keyword-map.md`.
+- **Cache busting:** every page links CSS/JS with a version query
+  (`/assets/style.css?v=20261230b`, `/assets/site.js?v=20261230b`) from the
+  `ASSET_VERSION` constant at the top of `tools/build.py`. **Bump
+  `ASSET_VERSION` on every CSS/JS change** and regenerate, otherwise
+  returning visitors get new HTML with old cached CSS (unstyled sections,
+  double-numbered process timelines). The checker enforces the version query.
 - Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and twelve
   photos in `assets/images/` as SVG files with embedded WebP (so text-only
   GitHub pushes deploy images too), lazy-loaded except heroes. Photos are illustrative and labelled as such in the
