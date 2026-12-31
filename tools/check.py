@@ -69,9 +69,22 @@ for f in html_files:
         errors.append(f"{rel}: stylesheet missing cache-busting ?v= version")
     if not re.search(r'src="/assets/site\.js\?v=[^"]+"', text):
         errors.append(f"{rel}: script missing cache-busting ?v= version")
+    # Brand: exact name everywhere; old singular brand must not remain.
+    # Exceptions: quoted alternateName "Pro Plumbers", header markup
+    # "Pro Plumbers <strong>Highland</strong>".
+    if re.search(r'Pro Plumber(?!s Highland|s"|s <strong>Highland</strong>)', text):
+        errors.append(f"{rel}: old brand 'Pro Plumber' remains (must be 'Pro Plumbers Highland')")
+    if 'Pro Plumbers <strong>Highland</strong>' not in text:
+        errors.append(f"{rel}: header brand text is not exactly 'Pro Plumbers Highland'")
+    if '<meta property="og:site_name" content="Pro Plumbers Highland">' not in text:
+        errors.append(f"{rel}: og:site_name is not 'Pro Plumbers Highland'")
+    if '<link rel="icon" href="/favicon.ppm" type="image/x-portable-pixmap" sizes="192x192">' not in text:
+        errors.append(f"{rel}: Google-supported PPM favicon link missing")
+    if '<link rel="manifest" href="/site.webmanifest">' not in text:
+        errors.append(f"{rel}: webmanifest link missing")
     for href in re.findall(r'href="(/[^"#]*)"', text):
         href_path = href.split("?", 1)[0]  # strip cache-busting query
-        if href_path.startswith("/assets/") or href_path == "/favicon.svg":
+        if href_path.startswith("/assets/") or href_path in ("/favicon.svg","/favicon.ppm","/site.webmanifest"):
             if not (ROOT/href_path.strip("/")).exists(): errors.append(f"{rel}: missing asset {href}")
         elif clean_to_file(href) is None:
             errors.append(f"{rel}: broken internal link {href}")
@@ -194,6 +207,63 @@ _stats("combo", [r for r in word_counts if re.match(r"service-areas/[^/]+/[^/]+\
 _stats("guide", [r for r in word_counts if r.startswith("resources/")])
 _stats("hub", ["services.html", "service-areas.html", "resources.html"])
 _stats("static", [r for r in word_counts if "/" not in r and r not in ("index.html","services.html","service-areas.html","resources.html","404.html")])
+# Google site name: exactly one WebSite node, on homepage, exact brand name
+home_text = all_text.get("index.html","")
+website_nodes, org_nodes = [], []
+for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home_text, re.S):
+    try: data = json.loads(block)
+    except Exception: continue
+    for node in data.get("@graph", []):
+        if node.get("@type") == "WebSite": website_nodes.append(node)
+        if node.get("@type") == "Organization": org_nodes.append(node)
+if len(website_nodes) != 1:
+    errors.append(f"homepage: {len(website_nodes)} WebSite schema nodes (must be exactly 1)")
+else:
+    ws = website_nodes[0]
+    if ws.get("name") != "Pro Plumbers Highland":
+        errors.append(f"homepage: WebSite name is {ws.get('name')!r}, must be 'Pro Plumbers Highland'")
+    if ws.get("url") != BASE + "/":
+        errors.append(f"homepage: WebSite url is {ws.get('url')!r}")
+    if ws.get("alternateName") != ["Pro Plumbers", "plumbinghighland.com"]:
+        errors.append(f"homepage: WebSite alternateName is {ws.get('alternateName')!r}")
+for r, t in all_text.items():
+    if r != "index.html" and '"@type": "WebSite"' in t:
+        errors.append(f"{r}: WebSite schema node must only be on homepage")
+if not org_nodes or org_nodes[0].get("name") != "Pro Plumbers Highland":
+    errors.append("homepage: Organization name is not 'Pro Plumbers Highland'")
+elif (org_nodes[0].get("logo") or {}).get("url") != BASE + "/favicon.ppm":
+    errors.append("homepage: Organization logo does not point to /favicon.ppm")
+if "<title>Plumber in Highland, MI | Pro Plumbers Highland</title>" not in home_text:
+    errors.append("homepage: title does not include brand after keyword")
+# Favicon PPM: valid ASCII P3, square, >=48px (Google Search supported format)
+ppm_path = ROOT/"favicon.ppm"
+if not ppm_path.exists():
+    errors.append("favicon.ppm missing")
+else:
+    tokens = ppm_path.read_text().split()
+    if len(tokens) < 4 or tokens[0] != "P3":
+        errors.append("favicon.ppm is not ASCII P3 PPM")
+    else:
+        w, h, maxval = int(tokens[1]), int(tokens[2]), int(tokens[3])
+        if w != h or w < 48:
+            errors.append(f"favicon.ppm is {w}x{h}, must be square and at least 48x48")
+        if len(tokens) != 4 + w*h*3:
+            errors.append(f"favicon.ppm pixel data count {len(tokens)-4} != {w*h*3}")
+        if maxval != 255:
+            errors.append(f"favicon.ppm maxval {maxval} != 255")
+# Web manifest
+mf_path = ROOT/"site.webmanifest"
+if not mf_path.exists():
+    errors.append("site.webmanifest missing")
+else:
+    try:
+        mf = json.loads(mf_path.read_text())
+        if mf.get("name") != "Pro Plumbers Highland" or mf.get("short_name") != "Pro Plumbers":
+            errors.append(f"site.webmanifest name/short_name wrong: {mf.get('name')!r}/{mf.get('short_name')!r}")
+        if not any(i.get("src") == "/favicon.ppm" for i in mf.get("icons", [])):
+            errors.append("site.webmanifest icons missing /favicon.ppm")
+    except Exception as e:
+        errors.append(f"site.webmanifest JSON parse error {e}")
 # sitemap match
 sm = (ROOT/"sitemap.xml").read_text()
 sm_urls = re.findall(r"<loc>(.*?)</loc>", sm)

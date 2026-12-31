@@ -7,9 +7,10 @@ BASE = "https://plumbinghighland.com"
 # Cache-busting version for CSS/JS URLs. BUMP THIS on every style.css/site.js
 # change, otherwise returning visitors keep the old cached assets with new HTML
 # (unstyled sections, double-numbered timelines). See README.
-ASSET_VERSION = "20261230b"
+ASSET_VERSION = "20261231a"
+BRAND = "Pro Plumbers Highland"
 PHONE = "(248) 607-7949"; TEL = "tel:+12486077949"
-DISCLOSURE = "Pro Plumber is a free referral service and connection service, with no cost to call. Independent contractors perform and manage all plumbing work. Verify licence, insurance and permit plans before hiring."
+DISCLOSURE = "Pro Plumbers Highland is a free referral service and connection service, with no cost to call. Independent contractors perform and manage all plumbing work. Verify licence, insurance and permit plans before hiring."
 AREAS = ["Highland, MI","White Lake, MI","Milford, MI","Commerce Township, MI","Hartland, MI","Holly, MI","Waterford, MI","Davisburg, MI","Fenton, MI","Wixom, MI"]
 PAGES = []  # (path, title, intent)
 
@@ -181,14 +182,17 @@ def all_locations_links(current=None):
 
 def esc(s): return html.escape(s, quote=True)
 def org():
-    return {"@type":"Organization","@id":BASE+"/#organization","name":"Pro Plumber","url":BASE+"/",
+    return {"@type":"Organization","@id":BASE+"/#organization","name":BRAND,"url":BASE+"/",
+      "logo":{"@type":"ImageObject","url":BASE+"/favicon.ppm","width":192,"height":192},
       "telephone":"+1-248-607-7949",
       "description":"Free referral service helping Highland, Michigan homeowners connect with independent plumbing contractors. No cost to call. Independent contractors perform and manage all work.",
       "areaServed":[{"@type":"City","name":a} for a in AREAS]}
 def schema_graph(path,title,desc,extra=None,faqs=None,crumbs=None):
     g=[org()]
     if path=="/":
-        g.append({"@type":"WebSite","@id":BASE+"/#website","url":BASE+"/","name":"Pro Plumber: Plumbing Highland","publisher":{"@id":BASE+"/#organization"}})
+        g.append({"@type":"WebSite","@id":BASE+"/#website","url":BASE+"/","name":BRAND,
+                  "alternateName":["Pro Plumbers","plumbinghighland.com"],
+                  "publisher":{"@id":BASE+"/#organization"}})
     g.append({"@type":"WebPage","@id":BASE+path+"#webpage","url":BASE+path,"name":title,"description":desc,"isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#organization"}})
     if crumbs:
         g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+u} for i,(n,u) in enumerate(crumbs)]})
@@ -202,7 +206,7 @@ def header():
     links="".join(f'<a href="{u}">{n}</a>' for n,u in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-in">
-<a class="brand" href="/" aria-label="Pro Plumber home"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f97316"/><path d="M14 30c6-1 9-5 10-11l4-5 6 6-5 4c-6 1-10 4-11 10l-4-4z" fill="#fff"/></svg><span>Pro<strong>Plumber</strong><small>Highland, Michigan</small></span></a>
+<a class="brand" href="/" aria-label="Pro Plumbers Highland home"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#f97316"/><path fill-rule="evenodd" fill="#fff" d="M14 38V10h12a9 9 0 0 1 0 18h-6v10zM20 15.5h5a3.5 3.5 0 0 1 0 7h-5z"/><circle cx="34" cy="34" r="3.2" fill="#0a2540"/></svg><span>Pro Plumbers <strong>Highland</strong><small>Free referral service</small></span></a>
 <nav aria-label="Main navigation">{links}</nav>
 <a class="btn btn-call" href="{TEL}">Call {PHONE}</a>
 </div></header>'''
@@ -212,7 +216,7 @@ def footer():
     locs="".join('<li><a href="/service-areas/%s">Plumber in %s, MI</a></li>' % (l["slug"],esc(l["name"])) for l in LOCATIONS)
     parts=[]
     parts.append('<footer class="site-footer"><div class="wrap foot-grid">')
-    parts.append('<div><p class="foot-brand">Pro Plumber</p><p>%s</p>' % DISCLOSURE)
+    parts.append('<div><p class="foot-brand">Pro Plumbers Highland</p><p>%s</p>' % DISCLOSURE)
     parts.append('<p><a class="foot-phone" href="%s">%s</a><br>Call to check availability in Highland, MI (48356, 48357) and nearby communities.</p>' % (TEL,PHONE))
     parts.append('<p class="microcopy">Photos on this site are illustrative and do not depict specific contractors or jobs.</p></div>')
     parts.append('<div><h2>All plumbing services</h2><ul>%s</ul></div>' % svc1)
@@ -226,7 +230,7 @@ def footer():
       '<li><a href="/review-testimonial-policy">Review &amp; testimonial policy</a></li>'
       '<li><a href="/privacy-policy">Privacy policy</a></li>'
       '<li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>')
-    parts.append('</div><div class="wrap foot-base"><p>\u00a9 2026 Pro Plumber. A connection service, independent contractors perform all work. Availability varies by contractor and area.</p></div></footer>')
+    parts.append('</div><div class="wrap foot-base"><p>\u00a9 2026 Pro Plumbers Highland. A connection service, independent contractors perform all work. Availability varies by contractor and area.</p></div></footer>')
     parts.append('<div class="sticky-call"><a href="%s">Call %s</a><a href="/contact">Request a callback</a></div>' % (TEL,PHONE))
     parts.append('<div class="popup" id="call-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title" hidden>')
     parts.append('<button class="popup-close" id="popup-close" aria-label="Close popup">\u00d7</button>')
@@ -263,8 +267,8 @@ def page(path,file,title,meta,intent,body,extra=None,faqs=None,crumbs=None,noind
     doc=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">{robots}
-<link rel="canonical" href="{canonical}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="{ogtype}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Pro Plumber"><meta property="og:image" content="{BASE}{IMAGES[og_image][0]}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{canonical}"><link rel="icon" href="/favicon.ppm" type="image/x-portable-pixmap" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.ppm"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="{ogtype}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Pro Plumbers Highland"><meta name="application-name" content="Pro Plumbers Highland"><meta property="og:image" content="{BASE}{IMAGES[og_image][0]}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_VERSION}">
 <script type="application/ld+json">{schema_graph(path,title,meta,extra,faqs,crumbs)}</script></head>
 <body>{header()}<main id="main">{crumb_html}{body}</main>{footer()}</body></html>'''
@@ -279,7 +283,7 @@ a{color:var(--navy2)}a:focus-visible,button:focus-visible,input:focus-visible,se
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}.narrow{max-width:820px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
 .site-header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.2)}
 .header-in{display:flex;align-items:center;gap:26px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-size:1.35rem;line-height:1.1}.brand strong{color:var(--orange)}.brand small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#c7d6e6}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-size:clamp(1.02rem,2.3vw,1.3rem);line-height:1.1;white-space:nowrap}.brand svg{flex:none}.brand strong{color:var(--orange)}.brand small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#c7d6e6}
 nav[aria-label='Main navigation']{display:flex;gap:20px;margin-left:auto}nav[aria-label='Main navigation'] a{color:#e8f0f8;text-decoration:none;font-weight:600}nav[aria-label='Main navigation'] a:hover{color:#ffb27a}
 .btn{display:inline-block;background:var(--orange);color:#fff!important;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}.btn:hover{background:var(--copper)}
 .btn-ghost{background:transparent;border:2px solid #fff}
@@ -515,6 +519,7 @@ h2{letter-spacing:-.01em}
 }
 @media(max-width:640px){
  body{font-size:16px}
+ .header-in{gap:12px}.brand{font-size:.98rem}.brand svg{width:30px;height:30px}.btn-call{padding:9px 13px;font-size:.88rem}
  .check-grid,.cause-grid,.cost-grid,.q-grid{grid-template-columns:1fr}
  .block-card{padding:22px 18px}
  .map-frame iframe{height:320px}
@@ -550,7 +555,53 @@ document.addEventListener('DOMContentLoaded',()=>{
   }catch(_){}
 });
 """
-FAVICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0a2540"/><path d="M14 30c6-1 9-5 10-11l4-5 6 6-5 4c-6 1-10 4-11 10l-4-4z" fill="#f97316"/></svg>'
+FAVICON=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#0a2540"/>'
+ '<circle cx="24" cy="24" r="20" fill="#103a63"/>'
+ '<path fill-rule="evenodd" fill="#f97316" d="M14 38V10h12a9 9 0 0 1 0 18h-6v10zM20 15.5h5a3.5 3.5 0 0 1 0 7h-5z"/>'
+ '<circle cx="34" cy="34" r="3.2" fill="#ffffff"/></svg>')
+
+# Google Search favicon: SVG is not a supported favicon format there, so also
+# ship an ASCII P3 PPM (supported, and UTF-8 text so GitHub snapshot pushes
+# carry it). Design: navy square, lighter navy disc, bold orange letter P,
+# white dot. Drawn programmatically with 4x4 supersampling for smooth edges;
+# bold shapes stay recognisable at 48px and 16px.
+def _favicon_pixel(x,y):
+    # x,y in 0..192 space; returns (r,g,b)
+    navy=(10,37,64); disc=(16,58,99); orange=(249,115,22); white=(255,255,255)
+    col=navy
+    if (x-96)**2+(y-96)**2 <= 82**2: col=disc
+    # Letter P: vertical stem + elliptical bowl ring
+    in_stem = 54 <= x <= 86 and 38 <= y <= 154
+    bowl_outer = ((x-98)/44)**2 + ((y-72)/36)**2 <= 1 and x >= 54
+    bowl_hole = ((x-100)/21)**2 + ((y-72)/16)**2 <= 1
+    if in_stem or (bowl_outer and not bowl_hole): col=orange
+    if (x-136)**2+(y-136)**2 <= 13**2: col=white
+    return col
+def favicon_pixels(size=192):
+    rows=[]
+    for py in range(size):
+        row=[]
+        for px in range(size):
+            acc=[0,0,0]
+            for sy in range(4):
+                for sx in range(4):
+                    c=_favicon_pixel((px+(sx+0.5)/4)*192/size,(py+(sy+0.5)/4)*192/size)
+                    for i in range(3): acc[i]+=c[i]
+            row.append(tuple(round(v/16) for v in acc))
+        rows.append(row)
+    return rows
+def write_favicon_ppm(path,size=192):
+    lines=["P3",f"{size} {size}","255"]
+    for row in favicon_pixels(size):
+        lines.append(" ".join(f"{r} {g} {b}" for r,g,b in row))
+    path.write_text("\n".join(lines)+"\n")
+WEBMANIFEST=json.dumps({
+  "name":"Pro Plumbers Highland","short_name":"Pro Plumbers",
+  "start_url":"/","display":"standalone",
+  "background_color":"#0a2540","theme_color":"#0a2540",
+  "icons":[
+    {"src":"/favicon.ppm","sizes":"192x192","type":"image/x-portable-pixmap","purpose":"any"},
+    {"src":"/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]},indent=2)+"\n"
 
 def S(slug,name,cat,intro,signs,causes,process,options,local,faqs,related):
     return dict(slug=slug,name=name,cat=cat,intro=intro,signs=signs,causes=causes,process=process,options=options,local=local,faqs=faqs,related=related)
@@ -564,7 +615,7 @@ S("emergency-plumber","Emergency Plumber","Emergency plumbing",
 "Highland's lake cottages, seasonal homes and crawl-space plumbing freeze more readily than slab-built suburban housing, and many homes rely on private wells and septic systems, so an emergency plan differs from a city-water home. Knowing your main valve, well pressure tank and septic cleanout locations before an emergency saves critical minutes.",
 [("What is the first step during a major leak?","Shut off the main water valve, keep clear of wet electrical areas, and call 911 if anyone is in danger. Then call (248) 607-7949 to check contractor availability."),
 ("How fast can an independent contractor arrive?","Availability varies by independent contractor, time of day and area. Call to check availability and ask the contractor directly what arrival window can be committed to in writing."),
-("Is Pro Plumber the company that will do the repair?","No. Pro Plumber is a connection service. Independent contractors perform and manage all work, and you should verify their licence and insurance before hiring.")],
+("Is Pro Plumbers Highland the company that will do the repair?","No. Pro Plumbers Highland is a connection service. Independent contractors perform and manage all work, and you should verify their licence and insurance before hiring.")],
 ["burst-pipe-repair","leak-detection","drain-cleaning"]),
 S("burst-pipe-repair","Burst Pipe & Frozen Pipe Repair","Emergency plumbing",
 "A burst pipe can release a damaging amount of water in minutes, and in Highland the usual culprit is freezing: pipes in crawl spaces, exterior walls, unheated garages and seasonal lake homes are exposed when temperatures drop and wind finds gaps in insulation. Call (248) 607-7949 to connect with an independent contractor who repairs burst and frozen pipes, and ask what they can do to prevent a repeat.",
@@ -839,7 +890,7 @@ def expanded_service_faqs(s):
     faqs.append((f"How can homeowners get a free quote for {s['name'].lower()} in Highland, MI?",
       f"Call {PHONE} for a free quote conversation and ask an independent contractor for a free estimate in writing. There is no cost to call this free referral service. Availability varies by contractor, and pricing for work is set by the contractor."))
     faqs.append((f"Who performs {s['name'].lower()} work in Highland, MI?",
-      "Independent contractors perform and manage all plumbing work. Pro Plumber is a free referral service and connection service, so licence, insurance, permits and warranty terms should be verified with the contractor before hiring."))
+      "Independent contractors perform and manage all plumbing work. Pro Plumbers Highland is a free referral service and connection service, so licence, insurance, permits and warranty terms should be verified with the contractor before hiring."))
     faqs.append((f"What should homeowners check before hiring for {s['name'].lower()}?",
       "Verify the Michigan licence through LARA, confirm insurance, ask who obtains permits, and get scope, materials, timeline, payment schedule and warranty terms in writing. The hiring guide on this site explains each check."))
     return faqs[:6]
@@ -858,7 +909,7 @@ def combo_faqs(s,loc):
      (f"How can homeowners get a free quote for {svc.lower()} in {n}, MI?",
       f"Call {PHONE} for a free quote conversation and ask an independent contractor serving {n} for a free estimate in writing. There is no cost to call this free referral service. Availability in {n} ({loc['zips']}) varies by contractor."),
      (f"Who performs {svc.lower()} work in {n}, MI?",
-      f"Independent contractors perform and manage all plumbing work in {n}. Pro Plumber is a free referral service and connection service, so licence, insurance, permits and warranty terms should be verified before hiring."),
+      f"Independent contractors perform and manage all plumbing work in {n}. Pro Plumbers Highland is a free referral service and connection service, so licence, insurance, permits and warranty terms should be verified before hiring."),
      (f"What are common signs that {svc.lower()} help is needed in {n}?",
       f"Common signs include: {s['signs'][0].lower()}; {s['signs'][1].lower()}; and {s['signs'][2].lower()}. A contractor diagnosis confirms the cause before a scope is priced."),
      (f"How do {n} homes affect {svc.lower()} work?",
@@ -996,7 +1047,7 @@ def services_hub():
     page("/services","services.html","Plumbing Services in Highland, MI | Free Quote Referrals",
       f"Browse 21 plumbing services for Highland, MI homes and connect with an independent contractor. Call {PHONE} for a free quote. Free referral service, no cost to call.",
       "Plumbing services hub, Highland, MI",body,faqs=GENERIC_FAQS,crumbs=[("Home","/"),("Services","/services")])
-HOME_FAQS=[("Is Pro Plumber a plumbing company?","No. Pro Plumber is a connection service. Independent contractors perform and manage all work, and you should verify their licence, insurance and permit plan before hiring."),
+HOME_FAQS=[("Is Pro Plumbers Highland a plumbing company?","No. Pro Plumbers Highland is a connection service. Independent contractors perform and manage all work, and you should verify their licence, insurance and permit plan before hiring."),
 ("How can a Michigan plumbing licence be checked?","Ask the contractor for a name and licence number, then search the Michigan LARA licence lookup. The hiring guide on this site walks through the steps."),
 ("Which areas are covered by this free referral service?","Highland Township, including ZIP codes 48356 and 48357, plus nearby communities such as White Lake and Milford. Availability varies by contractor, call (248) 607-7949 to check."),
 ("Can homeowners ask about a well or septic issue?","Yes, homeowners can ask. Well and septic work involve separate credentials and permits, so confirm the contractor is properly credentialed for that specific work."),
@@ -1007,7 +1058,7 @@ def homepage():
     towns='<div class="town-card"><a href="/">Plumber in Highland, MI</a><p>Primary area \u00b7 48356, 48357</p></div>' + "".join(
         f'<div class="town-card"><a href="/service-areas/{l["slug"]}">Plumber in {esc(l["name"])}, MI</a><p>{esc(l["zips"])}</p></div>' for l in LOCATIONS)
     body=f'''<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">Highland, Michigan \u00b7 48356 \u00b7 48357</p>
+<p class="eyebrow">Pro Plumbers Highland \u00b7 48356 \u00b7 48357</p>
 <h1>Find an Independent Local Plumber in Highland, MI</h1>
 <p>From burst pipes in lake cottages to well pumps, septic-aware drain care, sump pumps and water heaters, connect with an independent plumbing contractor serving Highland homes. Call to check availability and talk through your project.</p>
 <div class="cta-row"><a class="btn btn-lg" href="{TEL}">Call {PHONE} for a free quote</a><a class="btn btn-ghost btn-lg" href="/contact">Request a callback</a></div>
@@ -1068,8 +1119,8 @@ def homepage():
 </div></section>
 <section class="section alt"><div class="wrap narrow"><div class="sec-head"><p class="eyebrow">Get started</p><h2>Request a callback for a free quote</h2></div>{form_html()}</div></section>
 {faq_html(HOME_FAQS)}{map_section('Highland')}{cta()}'''
-    page("/","index.html","Plumber in Highland, MI | Free Quote Referrals",
-      f"Plumber in Highland, MI: connect with an independent contractor for drains, water heaters, wells and sump pumps. Call {PHONE} for a free quote. Free referral service, no cost to call.",
+    page("/","index.html","Plumber in Highland, MI | Pro Plumbers Highland",
+      f"Pro Plumbers Highland connects Highland, MI homeowners with independent contractors for drains, water heaters, wells and sump pumps. Call {PHONE} for a free quote.",
       "Plumber in Highland, MI (primary)",body,faqs=HOME_FAQS,og_image="hero")
 
 
@@ -1079,62 +1130,62 @@ LOCATIONS=[
   local="Homes around White Lake and the township's other lakes often have plumbing routed through additions and former seasonal spaces, where freeze protection is weakest. Well-water hardness and iron affect water heaters and fixtures, sump pumps work hard during snowmelt, and drain care has to respect the septic system. Tell the contractor your ZIP code (48383 or 48386), whether you are on a well and septic, and whether the home is seasonal.",
   faqs=[("Which White Lake ZIP codes are covered?","White Lake addresses in 48383 and 48386 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Are White Lake homes on septic systems?","Many are, particularly lakefront and older properties. Confirm your system type before drain or main-line work, because septic work involves different providers and permits."),
-        ("Who performs the work in White Lake?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in White Lake?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="milford-mi",name="Milford",zips="48380 and 48381",image="bathroom",
   intro="Milford, south of Highland, mixes a historic village core with newer subdivisions and rural properties toward the township edges. That mix means plumbing needs range from older-home repiping and drain problems to water-heater, sump-pump and fixture work in newer builds. Call (248) 607-7949 to check whether an independent contractor is available for your Milford project.",
   local="Village homes may have older drain and supply materials, while outlying Milford properties can be on private wells and septic systems like their Highland neighbours. Either way, permits, licence verification and a written scope matter. Mention your ZIP code (48380 or 48381), home age, and whether you are on well/septic or municipal services when you call.",
   faqs=[("Which Milford ZIP codes are covered?","Milford addresses in 48380 and 48381 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Can homeowners ask about an older Milford home's plumbing?","Homeowners can ask about repiping, drain camera inspection, water-heater replacement and fixture work. A contractor can assess pipe materials and condition before scoping."),
-        ("Who performs the work in Milford?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Milford?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="commerce-township-mi",name="Commerce Township",zips="48382",image="lake",
   intro="Commerce Township, east of Highland, is lake country too, Commerce Lake, Long Lake and a string of smaller lakes ringed by homes that range from updated lakefront houses to older cottages. Call (248) 607-7949 to check whether an independent contractor is available for your Commerce Township project; availability varies by contractor.",
   local="Many Commerce Township properties near the lakes sit on private wells and septic systems, while other neighbourhoods connect to municipal services, so the first question on any job is which system your home actually uses. Lake-level groundwater keeps sump pumps busy in spring, crawl spaces and additions freeze first in winter, and hard well water wears on water heaters and fixtures. Mention ZIP 48382, your water and sewer/septic setup, and whether the home is seasonal when you call.",
   problems=["Sump pumps struggling with spring snowmelt and high lake-area water tables","Frozen pipes in crawl spaces and converted cottage additions","Well pressure and pressure-tank problems on private-well properties","Water-heater scale from hard well water","Drain and main-line root intrusion on wooded lake lots"],
   faqs=[("Which Commerce Township ZIP codes are covered?","Commerce Township addresses in 48382 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Are Commerce Township homes on well and septic?","Many lake-area properties are, while others use municipal services. Confirm your setup before drain, well or water-heater work so the right contractor and permits are involved."),
-        ("Who performs the work in Commerce Township?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Commerce Township?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="hartland-mi",name="Hartland",zips="48353",image="well",
   intro="Hartland, northwest of Highland in Livingston County, blends a historic village, newer subdivisions and larger rural parcels. Plumbing needs follow that mix: older-home drains and repiping in the village, water heaters and sump pumps in subdivisions, and well and septic systems on rural lots. Call (248) 607-7949 to check contractor availability in Hartland; availability varies by contractor.",
   local="Rural Hartland properties commonly rely on private wells and septic systems, so pressure tanks, softeners, septic-aware drain care and freeze protection matter. Newer subdivision homes more often need fixture, water-heater and sump-pump work. Permits run through Hartland Township and Livingston County processes rather than Highland's, so ask the contractor who obtains them. Mention ZIP 48353 and your well/septic or municipal setup when you call.",
   problems=["Well pump cycling and pressure-tank failure on rural properties","Septic-safe drain care and main drain line root problems","Frozen pipes in outbuildings, garages and crawl spaces","Sump pump failure during snowmelt in subdivision basements","Ageing water heaters struggling with hard well water"],
   faqs=[("Which Hartland ZIP codes are covered?","Hartland addresses in 48353 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Who issues plumbing permits in Hartland?","Hartland Township and Livingston County processes apply, not Highland Township's. Ask the contractor who pulls permits and schedules inspections."),
-        ("Who performs the work in Hartland?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Hartland?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="holly-mi",name="Holly",zips="48442",image="hero",
   intro="Holly, north of Highland, pairs a historic downtown and older housing stock with lakes, rural roads and larger lots toward Holly Township's edges. Older pipes, well and septic systems, and freeze-prone additions shape most plumbing calls here. Call (248) 607-7949 to check whether an independent contractor is available for your Holly project; availability varies by contractor.",
   local="Village homes may have ageing galvanised or mixed-material piping and older drain lines, while outlying Holly properties often run on private wells and septic systems. Winter freezes hit crawl spaces and exterior-wall plumbing, and sump pumps matter in low-lying basements near the lakes and Shiawassee River headwaters. Mention ZIP 48442, home age, and your water/septic setup when you call.",
   problems=["Repiping and leak repair in older village homes","Frozen and burst pipes in crawl spaces and additions","Well pressure, softener and iron-staining problems","Main drain line roots and recurring backups","Sump pump and battery-backup needs in low basements"],
   faqs=[("Which Holly ZIP codes are covered?","Holly addresses in 48442 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Can homeowners ask about an older Holly home's pipes?","Homeowners can ask about leak detection, pipe repair and repiping. A contractor can assess pipe materials before scoping the work."),
-        ("Who performs the work in Holly?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Holly?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="waterford-mi",name="Waterford",zips="48327, 48328 and 48329",image="bathroom",
   intro="Waterford Township, southeast of Highland, is one of Oakland County's lake-rich communities, with dense neighbourhoods around its many lakes alongside more suburban streets. That density means plenty of water-heater, drain, fixture and sump-pump work, and plenty of older lake-home plumbing. Call (248) 607-7949 to check contractor availability in Waterford; availability varies by contractor.",
   local="Waterford homes range from lakefront cottages to post-war subdivisions. Some properties use municipal water and sewer while others, particularly older lake homes, may still rely on wells or septic systems, so confirm your setup before work is scoped. High water tables keep sump pumps and battery backups relevant, and hard water affects heaters and fixtures where wells are in use. Mention your ZIP code (48327, 48328 or 48329) when you call.",
   problems=["Sump pump failure and basement water during heavy rain","Water-heater replacement in older lake and subdivision homes","Drain cleaning and camera inspection for recurring backups","Fixture, toilet and faucet repairs worn by hard water","Frozen pipes in seasonal and lakefront properties"],
   faqs=[("Which Waterford ZIP codes are covered?","Waterford addresses in 48327, 48328 and 48329 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Is Waterford on municipal water and sewer?","It varies by property. Confirm whether your home uses municipal services or a well/septic system before drain or water-line work is scoped."),
-        ("Who performs the work in Waterford?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Waterford?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="davisburg-mi",name="Davisburg",zips="48350",image="well",
   intro="Davisburg, in Springfield Township northeast of Highland, is a small community of rural lots, lakes and older homes along the Dixie Highway corridor. Private wells, septic systems and freeze-prone plumbing are the local norm. Call (248) 607-7949 to check whether an independent contractor is available for your Davisburg project; availability varies by contractor.",
   local="Davisburg properties commonly depend on well pumps, pressure tanks and septic systems, so pressure problems, softener needs and septic-aware drain care come up often. Larger lots mean longer water and drain runs, more trees over lines, and outbuildings with plumbing that freezes first. Mention ZIP 48350, your well/septic setup and whether the property is seasonal when you call.",
   problems=["Well pump and pressure-tank diagnosis on rural lots","Frozen pipes in outbuildings, garages and crawl spaces","Main drain line roots on wooded properties","Water softener and iron-filtration needs","Sump pump backup for spring snowmelt"],
   faqs=[("Which Davisburg ZIP codes are covered?","Davisburg addresses in 48350 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Are Davisburg homes usually on well and septic?","Many rural Davisburg properties are. Confirm your system type so well, septic and permit requirements are handled by properly credentialed contractors."),
-        ("Who performs the work in Davisburg?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Davisburg?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="fenton-mi",name="Fenton",zips="48430",image="lake",
   intro="Fenton, northwest of Highland across the county line, combines a lively downtown, lake neighbourhoods around Lake Fenton and Long Lake, and rural properties toward its edges. Plumbing work spans older-home repairs, lake-home winterising, and well and septic systems outside the city core. Call (248) 607-7949 to check contractor availability in Fenton; availability varies by contractor.",
   local="City properties may connect to municipal water and sewer, while lake and rural Fenton homes often use private wells and septic systems, confirm which applies before scoping drain, water-line or treatment work. Seasonal lake homes need freeze protection and careful spring start-ups, and hard well water shortens water-heater and fixture life. Mention ZIP 48430 and your system setup when you call.",
   problems=["Winterising and spring start-up of lake homes","Water-heater and tankless problems from hard well water","Drain and main-line backups in older neighbourhoods","Sump pump and battery-backup installation","Outdoor plumbing and frost-free hose bibs"],
   faqs=[("Which Fenton ZIP codes are covered?","Fenton addresses in 48430 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Is Fenton on municipal services or well/septic?","Both exist depending on the property. Confirm your setup so permits, credentials and drain/septic distinctions are handled correctly."),
-        ("Who performs the work in Fenton?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Fenton?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
  dict(slug="wixom-mi",name="Wixom",zips="48393",image="hero",
   intro="Wixom, south of Highland, is a more suburban community with established subdivisions, some lake properties and a mix of residential and light-commercial buildings. Most plumbing calls here involve water heaters, drains, fixtures, sump pumps and pressure problems in subdivision homes. Call (248) 607-7949 to check contractor availability in Wixom; availability varies by contractor.",
   local="Many Wixom homes connect to municipal water and sewer, while some properties toward the edges may still use wells or septic systems, so confirm your setup before work is scoped. Basement sump pumps, ageing water heaters, garbage disposals and fixture repairs are common, and backflow testing applies where irrigation systems are installed. Mention ZIP 48393 and whether the job is residential or a small commercial property when you call.",
   problems=["Water-heater repair and replacement in subdivision homes","Sump pump failure and battery-backup upgrades","Drain cleaning for kitchen and main-line clogs","Backflow testing for irrigation systems","Faucet, toilet and shower repairs and remodel fixtures"],
   faqs=[("Which Wixom ZIP codes are covered?","Wixom addresses in 48393 can ask about availability. Coverage depends on the independent contractor, call (248) 607-7949 to check."),
         ("Can homeowners ask about a small commercial property in Wixom?","Homeowners can ask. Commercial coverage depends on the contractor, so describe the property and job when you call."),
-        ("Who performs the work in Wixom?","Independent contractors. Pro Plumber is a connection service and does not perform plumbing work.")]),
+        ("Who performs the work in Wixom?","Independent contractors. Pro Plumbers Highland is a connection service and does not perform plumbing work.")]),
 ]
 
 def location_page(loc):
@@ -1178,7 +1229,7 @@ def areas_hub():
           ("What local details help when calling?","Whether the home uses a private well or municipal water, septic or sewer service, foundation type, and whether the property is seasonal or lakefront."),
           ("How can homeowners get a free quote in these service areas?","Call (248) 607-7949 for a free quote conversation and ask an independent contractor for a free estimate in writing. There is no cost to call this free referral service."),
           ("Does every town have a page for every service?","Yes. White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom each have a town hub plus a dedicated page for all 21 plumbing services, with local housing, water and septic considerations."),
-          ("Who performs plumbing work in these towns?","Independent contractors perform and manage all work. Pro Plumber is a free referral service and connection service, so licence, insurance and permits should be verified before hiring.")]
+          ("Who performs plumbing work in these towns?","Independent contractors perform and manage all work. Pro Plumbers Highland is a free referral service and connection service, so licence, insurance and permits should be verified before hiring.")]
     towns='<div class="town-card"><a href="/">Plumber in Highland, MI</a><p>Primary area \u00b7 48356, 48357</p></div>' + "".join(
         f'<div class="town-card"><a href="/service-areas/{l["slug"]}">Plumber in {esc(l["name"])}, MI</a><p>{esc(l["zips"])}</p></div>' for l in LOCATIONS)
     body=page_hero("Service areas","Plumber Service Areas Near Highland, MI",f"<p>The focus is Highland, MI. Independent contractors may also serve the nearby communities below, call {PHONE} to check availability for your ZIP code.</p>","lake")
@@ -1272,7 +1323,7 @@ def guide_page(g):
     second="lake" if ikey!="lake" else "hero"
     body=page_hero("Resources · Highland, MI",title,f"<p>{esc(meta)}</p>",ikey)
     body+=layout_open()+f'''
-<p><em>By the Pro Plumber Editorial Team. Last updated December 30, 2026. General information only, see the <a href="/editorial-policy">editorial policy</a> and <a href="/disclaimer">disclaimer</a>.</em></p>
+<p><em>By the Pro Plumbers Highland Editorial Team. Last updated December 30, 2026. General information only, see the <a href="/editorial-policy">editorial policy</a> and <a href="/disclaimer">disclaimer</a>.</em></p>
 <div class="block-card"><h2>{icon("doc")}Highland, MI guide: key points for homeowners</h2>
 {''.join(f"<p>{esc(p)}</p>" for p in paras)}</div>
 {figure_block(second,"Highland, MI homes and plumbing systems.")}
@@ -1291,10 +1342,10 @@ def guide_page(g):
     body+=layout_close(sidebar("Related services",quick))
     body+=faq_html(faqs)+map_section("Highland")+cta()
     extra={"@type":"Article","@id":BASE+path+"#article","headline":title,"description":meta,
-      "author":{"@type":"Organization","name":"Pro Plumber Editorial Team"},
+      "author":{"@type":"Organization","name":"Pro Plumbers Highland Editorial Team"},
       "publisher":{"@id":BASE+"/#organization"},"datePublished":"2026-12-30","dateModified":"2026-12-30",
       "mainEntityOfPage":{"@id":BASE+path+"#webpage"}}
-    page(path,f"resources/{slug}.html",f"{title} | Pro Plumber",meta,title,body,extra=extra,faqs=faqs,ogtype="article",
+    page(path,f"resources/{slug}.html",f"{title} | Pro Plumbers Highland",meta,title,body,extra=extra,faqs=faqs,ogtype="article",
          crumbs=[("Home","/"),("Resources","/resources"),(title,path)],og_image=ikey)
 def resources_hub():
     cards="".join(f'<div class="card"><div class="card-img">{img(GUIDE_IMAGE.get(g[0],"lake"))}</div><h3><a href="/resources/{g[0]}">{esc(g[1])}</a></h3><p>{esc(g[2])}</p></div>' for g in GUIDES)
@@ -1323,7 +1374,7 @@ def resources_hub():
 def simple(path,file,title,meta,intent,heading,intro,sections,faqs=None,crumb_name=None,map_town=None,hero_image="lake"):
     secs="".join(f'<div class="block-card"><h2>{icon("doc")}{esc(h)}</h2>'+(b if b.strip().startswith("<") else f"<p>{esc(b)}</p>")+"</div>" for h,b in sections)
     quick='<li><a href="/services">All plumbing services</a></li><li><a href="/service-areas">Service areas</a></li><li><a href="/resources">Plumbing guides</a></li><li><a href="/hiring-guide">Hiring guide</a></li><li><a href="/faq">FAQs</a></li><li><a href="/contact">Contact</a></li>'
-    body=page_hero("Pro Plumber · Highland, MI",heading,f"<p>{esc(intro)}</p>",hero_image)
+    body=page_hero("Pro Plumbers Highland · Michigan",heading,f"<p>{esc(intro)}</p>",hero_image)
     body+=layout_open()+f'''{secs}
 <div class="block-card"><h2>{icon("tag")}Free quote requests in Highland, MI</h2>
 <p>Homeowners can call {PHONE} for a free quote conversation and ask an independent contractor for a free estimate in writing. There is no cost to call this free referral service, and availability varies by contractor and area.</p>
@@ -1336,17 +1387,17 @@ def simple(path,file,title,meta,intent,heading,intro,sections,faqs=None,crumb_na
     body+=(faq_html(faqs) if faqs else "")+(map_section(map_town) if map_town else "")+cta()
     page(path,file,title,meta,intent,body,faqs=faqs,crumbs=[("Home","/"),(crumb_name or heading,path)])
 GENERIC_FAQS=[
- ("Is Pro Plumber a plumbing company?","No. Pro Plumber is a free referral service and connection service. Independent contractors perform and manage all plumbing work, and licence, insurance and permit plans should be verified before hiring."),
+ ("Is Pro Plumbers Highland a plumbing company?","No. Pro Plumbers Highland is a free referral service and connection service. Independent contractors perform and manage all plumbing work, and licence, insurance and permit plans should be verified before hiring."),
  ("What does a free quote mean here?","Homeowners can call (248) 607-7949 for a free quote conversation and a free estimate discussion with an independent contractor. There is no cost to call the referral service, and the contractor sets pricing for any work in writing."),
  ("How can a Michigan plumbing licence be checked?","Ask the contractor for a name and licence number, then search the Michigan LARA licence lookup. The hiring guide on this site walks through licence, insurance and permit checks step by step."),
  ("Which areas are covered?","Highland Township, Michigan, including ZIP codes 48356 and 48357, is the primary area. Nearby towns such as White Lake, Milford, Commerce Township, Hartland, Holly, Waterford, Davisburg, Fenton and Wixom have dedicated pages, and availability varies by contractor."),
 ]
 def static_pages():
     simple("/about","about.html","About This Free Referral Service | Highland, MI Plumber Referrals",
-      "Pro Plumber is a free referral service in Highland, Michigan, connecting homeowners with independent plumbing contractors. Call (248) 607-7949 for a free quote.",
+      "Pro Plumbers Highland is a free referral service in Highland, Michigan, connecting homeowners with independent plumbing contractors. Call (248) 607-7949 for a free quote.",
       "About this free referral service, Highland, MI","About This Free Referral Service",
       "A Highland, Michigan referral service for homeowners who need an independent plumber, with the model stated plainly on every page.",
-      [("What this service is","Pro Plumber helps Highland, Michigan homeowners connect with independent plumbing contractors for repairs, installations and projects. The focus is local: lake homes, private wells, septic systems, crawl spaces, sump pumps and freeze-prone plumbing. Homeowners searching for a plumber near Highland, MI can call (248) 607-7949 for a free quote conversation, with no cost to call."),
+      [("What this service is","Pro Plumbers Highland helps Highland, Michigan homeowners connect with independent plumbing contractors for repairs, installations and projects. The focus is local: lake homes, private wells, septic systems, crawl spaces, sump pumps and freeze-prone plumbing. Homeowners searching for a plumber near Highland, MI can call (248) 607-7949 for a free quote conversation, with no cost to call."),
        ("What this service is not","This site is not a plumbing company, and no plumbing work is performed by the referral service. Independent contractors perform and manage all work, set pricing and schedules, and carry responsibility for licensing, insurance, permits and workmanship."),
        ("Why the disclosure matters","Homeowners deserve to know exactly who will enter the home and stand behind the work. That is why the connection-service disclosure appears across this site, and why the hiring guide teaches licence, insurance and permit checks instead of asking for blind trust."),
        ("Local knowledge, stated honestly","Highland Township is a rural, lake-heavy community in western Oakland County. Many homes rely on private wells and septic systems rather than municipal water and sewer, and seasonal lake properties add freeze risk that suburban housing rarely faces. Content on this site reflects those realities, and local claims are phrased conservatively where facts vary by property."),
@@ -1400,18 +1451,18 @@ def static_pages():
        ("Warning signs","<p>No licence number or reluctance to share one, pressure to decide immediately, cash-only demands, full payment upfront, and vague or missing written agreements all justify walking away and calling another contractor.</p>"),
        ("Safety basics for Highland homes","<p>Know the location of the main water valve. Call MISS DIG 811 before any digging. Leave the home if a gas smell is present, then call the utility or 911. Never mix drain-cleaning chemicals. Seasonal and lake homes deserve a written winterising checklist.</p>")],
       faqs=GENERIC_FAQS,crumb_name="Hiring Guide",map_town="Highland",hero_image="hero")
-    simple("/editorial-policy","editorial-policy.html","Editorial Policy | Pro Plumber Highland, MI",
+    simple("/editorial-policy","editorial-policy.html","Editorial Policy | Pro Plumbers Highland",
       "How plumbing guides for Highland, MI homeowners are researched, sourced and corrected, without invented credentials or reviews.",
       "Editorial policy","Editorial Policy",
       "How guides on this site are produced, sourced and corrected.",
       [("Purpose","<p>Resources on this site help Highland homeowners understand plumbing problems, hiring checks and local systems such as wells and septic tanks. Content is general information, not a substitute for assessment of a specific home by a credentialed contractor.</p>"),
        ("Sourcing","<p>Official sources are preferred, including Michigan LARA, Highland Township, Oakland County, Michigan EGLE and MISS DIG 811, with links provided where relevant. Local claims are phrased conservatively where facts vary by property, such as well depth, water hardness and septic configuration.</p><h3>Local facts and limits</h3><p>Highland Township housing ranges from lakefront cottages to rural lots, so statements about wells, septic systems and freeze risk describe common patterns rather than every property.</p>"),
-       ("Authorship","<p>Guides are published by the Pro Plumber Editorial Team. No author credentials, licences or field experience are claimed beyond what can be substantiated.</p>"),
+       ("Authorship","<p>Guides are published by the Pro Plumbers Highland Editorial Team. No author credentials, licences or field experience are claimed beyond what can be substantiated.</p>"),
        ("Corrections and updates","<p>Guides carry a last-updated date. Errors can be reported through the contact page, and confirmed errors are corrected in the guide text.</p>"),
        ("Reviews and ratings","<p>No invented reviews, star ratings or testimonials are published. The <a href=\"/review-testimonial-policy\">review and testimonial policy</a> explains how genuine feedback would be handled.</p>"),
-       ("Commercial relationships","<p>Pro Plumber is a free referral service. Editorial content is written to help homeowners hire carefully, including verification steps that apply to any contractor, however that contractor was found.</p>")],
+       ("Commercial relationships","<p>Pro Plumbers Highland is a free referral service. Editorial content is written to help homeowners hire carefully, including verification steps that apply to any contractor, however that contractor was found.</p>")],
       faqs=GENERIC_FAQS,crumb_name="Editorial Policy")
-    simple("/review-testimonial-policy","review-testimonial-policy.html","Review and Testimonial Policy | Pro Plumber",
+    simple("/review-testimonial-policy","review-testimonial-policy.html","Review and Testimonial Policy | Pro Plumbers Highland",
       "No invented reviews or ratings are published. How genuine feedback about Highland, MI plumbing referrals is handled and verified.",
       "Review and testimonial policy","Review and Testimonial Policy",
       "No invented reviews and no borrowed ratings. The policy is stated plainly here.",
@@ -1420,7 +1471,7 @@ def static_pages():
        ("If feedback is published in future","<p>Any testimonial published in future will come from a real, identifiable experience, used with permission, and labelled with context. Incentivised feedback and feedback edited to mislead will not be used.</p>"),
        ("Reporting concerns","<p>Concerns about feedback associated with this site can be raised through the contact page for investigation.</p>")],
       faqs=GENERIC_FAQS,crumb_name="Review and Testimonial Policy")
-    simple("/privacy-policy","privacy-policy.html","Privacy Policy | Pro Plumber Highland, MI",
+    simple("/privacy-policy","privacy-policy.html","Privacy Policy | Pro Plumbers Highland",
       "How contact details shared through calls and callback requests are handled, including sharing with independent plumbing contractors.",
       "Privacy policy","Privacy Policy",
       "How information shared through calls and callback requests is used. Legal review of this page is recommended before launch on a custom domain.",
@@ -1431,18 +1482,18 @@ def static_pages():
        ("Choices and requests","<p>Homeowners may ask for contact to stop, and may request access to or deletion of information supplied, subject to legal obligations. Requests can be made by phone at (248) 607-7949 or through the contact page.</p>"),
        ("Contact","<p>Privacy questions can be raised by calling (248) 607-7949 or through the contact page.</p>")],
       faqs=GENERIC_FAQS,crumb_name="Privacy Policy")
-    simple("/terms","terms.html","Terms of Use | Pro Plumber Highland, MI",
+    simple("/terms","terms.html","Terms of Use | Pro Plumbers Highland",
       "Terms for using this Highland, MI free referral service website. Independent contractors perform all plumbing work.",
       "Terms of use","Terms of Use",
       "Terms governing use of this website and free referral service. Legal review of this page is recommended before launch on a custom domain.",
-      [("Free referral service only","<p>Pro Plumber is a free referral service and connection service, with no cost to call. No plumbing work is performed by the referral service, contractors are not employees of the referral service, and availability, pricing, licensing, insurance and workmanship remain the responsibility of each independent contractor.</p>"),
+      [("Free referral service only","<p>Pro Plumbers Highland is a free referral service and connection service, with no cost to call. No plumbing work is performed by the referral service, contractors are not employees of the referral service, and availability, pricing, licensing, insurance and workmanship remain the responsibility of each independent contractor.</p>"),
        ("Homeowner responsibility","<p>Homeowners are responsible for verifying licence, insurance, permits and written scope before hiring, and for any agreement made directly with a contractor.</p><h3>Free quote and free estimate terms</h3><p>A free quote or free estimate is a pricing conversation with an independent contractor. Final pricing, scope and warranty terms belong in the written agreement between homeowner and contractor.</p>"),
        ("Availability limits","<p>Availability varies by contractor, area, time of day and job type. Nothing on this site promises a match, a response time, a price or an outcome.</p>"),
        ("Website content","<p>Guides and resources are general information, not professional advice for a specific property. The editorial policy and disclaimer explain the limits of published content.</p>"),
        ("Acceptable use","<p>Misuse of the site, false requests and attempts to disrupt operation are prohibited.</p>"),
        ("Changes to terms","<p>Terms may be updated, and the version published on this page applies to use of the site.</p>")],
       faqs=GENERIC_FAQS,crumb_name="Terms")
-    simple("/disclaimer","disclaimer.html","Disclaimer | Pro Plumber Highland, MI",
+    simple("/disclaimer","disclaimer.html","Disclaimer | Pro Plumbers Highland",
       "Disclaimer for Highland, MI plumbing guides and this free referral service. General information only, verify credentials before hiring.",
       "Disclaimer","Disclaimer",
       "Important limits on information published on this site.",
@@ -1461,13 +1512,15 @@ def not_found():
 <section class="section"><div class="wrap narrow"><h2>Popular plumbing services in Highland, MI</h2>{all_services_links()}
 <h3>Free quote requests</h3><p>Call (248) 607-7949 for a free quote conversation. There is no cost to call this free referral service.</p><h3>Popular towns</h3><h2>Service areas near Highland, MI</h2>{all_locations_links()}</div></section>
 {faq_html(faqs)}{cta()}'''
-    page("/404","404.html","Page Not Found | Pro Plumber","The requested page could not be found. Call (248) 607-7949 for a free quote from an independent plumber in Highland, MI.",
+    page("/404","404.html","Page Not Found | Pro Plumbers Highland","The requested page could not be found. Call (248) 607-7949 for a free quote from an independent plumber in Highland, MI.",
       "404",body,faqs=faqs,noindex=True)
 
 def main():
     (ROOT/"assets").mkdir(exist_ok=True)
     (ROOT/"assets/style.css").write_text(CSS); (ROOT/"assets/site.js").write_text(JS)
     (ROOT/"favicon.svg").write_text(FAVICON)
+    write_favicon_ppm(ROOT/"favicon.ppm")
+    (ROOT/"site.webmanifest").write_text(WEBMANIFEST)
     homepage(); services_hub()
     for s in SERVICES: service_page(s)
     areas_hub()
