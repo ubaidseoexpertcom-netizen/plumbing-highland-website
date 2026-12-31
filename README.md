@@ -1,6 +1,9 @@
-# Plumbing Highland: plumbinghighland.com
+# Pro Plumbers Highland: plumbinghighland.com
 
-Static redesign/rebuild of the existing Pro Plumber site for Highland, Michigan.
+Static redesign/rebuild of the existing site for Highland, Michigan, branded
+**Pro Plumbers Highland** (exact name used in header, footer, schema
+`WebSite`/`Organization` name, `og:site_name` and web manifest, so Google
+Search shows the brand as the site name instead of the domain).
 Rank-and-rent / lead-generation **connection service**: independent contractors
 perform all work. Phone **(248) 607-7949** appears in the header, hero/CTAs,
 footer, sticky mobile call bar and a delayed dismissible popup (once per session).
@@ -28,12 +31,16 @@ hosting must serve the clean form (see below).
   is committed in this folder; no build step or dependencies are needed to host it.
 - Checker: `tools/check.py`. Keyword map: `docs/keyword-map.md`.
 - **Cache busting:** every page links CSS/JS with a version query
-  (`/assets/style.css?v=20261230b`, `/assets/site.js?v=20261230b`) from the
+  (`/assets/style.css?v=20261231a`, `/assets/site.js?v=20261231a`) from the
   `ASSET_VERSION` constant at the top of `tools/build.py`. **Bump
   `ASSET_VERSION` on every CSS/JS change** and regenerate, otherwise
   returning visitors get new HTML with old cached CSS (unstyled sections,
   double-numbered process timelines). The checker enforces the version query.
-- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg`, and twelve
+- Assets: `assets/style.css`, `assets/site.js`, `favicon.svg` (browsers),
+  `favicon.ppm` (192x192 ASCII PPM, a Google Search supported favicon
+  format; SVG alone does not show in Google Search results; generated
+  programmatically by `tools/build.py` so text-only pushes carry it),
+  `site.webmanifest`, and twelve
   photos in `assets/images/` as SVG files with embedded WebP (so text-only
   GitHub pushes deploy images too), lazy-loaded except heroes. Photos are illustrative and labelled as such in the
   footer/disclaimer. No external fonts; the only external embed is a lazy-loaded

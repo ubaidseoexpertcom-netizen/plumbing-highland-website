@@ -4,23 +4,23 @@ Clean canonical URLs (no .html, no trailing slash). One primary intent per URL.
 
 | URL | Primary intent | Title |
 |---|---|---|
-| / | Plumber in Highland, MI (primary) | Plumber in Highland, MI | Free Quote Referrals |
+| / | Plumber in Highland, MI (primary) | Plumber in Highland, MI | Pro Plumbers Highland |
 | /about | About this free referral service, Highland, MI | About This Free Referral Service | Highland, MI Plumber Referrals |
 | /contact | Contact plumber referral service, Highland, MI | Contact | Plumber Referral Service in Highland, MI |
-| /disclaimer | Disclaimer | Disclaimer | Pro Plumber Highland, MI |
-| /editorial-policy | Editorial policy | Editorial Policy | Pro Plumber Highland, MI |
+| /disclaimer | Disclaimer | Disclaimer | Pro Plumbers Highland |
+| /editorial-policy | Editorial policy | Editorial Policy | Pro Plumbers Highland |
 | /faq | Plumbing FAQs, Highland, MI | Plumbing FAQs | Plumber in Highland, MI |
 | /hiring-guide | Hiring guide, Highland, MI | Contractor Verification and Hiring Guide | Highland, MI |
-| /privacy-policy | Privacy policy | Privacy Policy | Pro Plumber Highland, MI |
+| /privacy-policy | Privacy policy | Privacy Policy | Pro Plumbers Highland |
 | /resources | Plumbing resources hub, Highland, MI | Plumbing Resources for Highland, MI | Free Quote Referrals |
-| /resources/hidden-water-leak-signs | How to Identify a Hidden Water Leak | How to Identify a Hidden Water Leak | Pro Plumber |
-| /resources/low-water-pressure-causes | What Causes Low Water Pressure in Well Homes? | What Causes Low Water Pressure in Well Homes? | Pro Plumber |
-| /resources/prevent-frozen-pipes-michigan | How to Prevent Frozen Pipes in Michigan Homes | How to Prevent Frozen Pipes in Michigan Homes | Pro Plumber |
-| /resources/septic-safe-drain-care | Septic-Safe Drain Care for Highland Homes | Septic-Safe Drain Care for Highland Homes | Pro Plumber |
-| /resources/signs-you-need-drain-cleaning | Signs You Need Professional Drain Cleaning | Signs You Need Professional Drain Cleaning | Pro Plumber |
-| /resources/sump-pump-maintenance | Sump Pump Maintenance Guide for Michigan Basements | Sump Pump Maintenance Guide for Michigan Basements | Pro Plumber |
-| /resources/when-to-replace-water-heater | When Should You Replace a Water Heater? | When Should You Replace a Water Heater? | Pro Plumber |
-| /review-testimonial-policy | Review and testimonial policy | Review and Testimonial Policy | Pro Plumber |
+| /resources/hidden-water-leak-signs | How to Identify a Hidden Water Leak | How to Identify a Hidden Water Leak | Pro Plumbers Highland |
+| /resources/low-water-pressure-causes | What Causes Low Water Pressure in Well Homes? | What Causes Low Water Pressure in Well Homes? | Pro Plumbers Highland |
+| /resources/prevent-frozen-pipes-michigan | How to Prevent Frozen Pipes in Michigan Homes | How to Prevent Frozen Pipes in Michigan Homes | Pro Plumbers Highland |
+| /resources/septic-safe-drain-care | Septic-Safe Drain Care for Highland Homes | Septic-Safe Drain Care for Highland Homes | Pro Plumbers Highland |
+| /resources/signs-you-need-drain-cleaning | Signs You Need Professional Drain Cleaning | Signs You Need Professional Drain Cleaning | Pro Plumbers Highland |
+| /resources/sump-pump-maintenance | Sump Pump Maintenance Guide for Michigan Basements | Sump Pump Maintenance Guide for Michigan Basements | Pro Plumbers Highland |
+| /resources/when-to-replace-water-heater | When Should You Replace a Water Heater? | When Should You Replace a Water Heater? | Pro Plumbers Highland |
+| /review-testimonial-policy | Review and testimonial policy | Review and Testimonial Policy | Pro Plumbers Highland |
 | /service-areas | Plumbing service areas near Highland, MI | Plumber Service Areas Near Highland, MI | Free Quote Referrals |
 | /service-areas/commerce-township-mi | Plumber in Commerce Township, MI | Plumber in Commerce Township, MI | Free Quote Referrals |
 | /service-areas/commerce-township-mi/backflow-prevention | Backflow Prevention & Testing in Commerce Township, MI | Backflow Prevention & Testing in Commerce Township, MI | Free Quote Referrals |
@@ -242,4 +242,4 @@ Clean canonical URLs (no .html, no trailing slash). One primary intent per URL.
 | /services/water-pressure-problems | Water Pressure Problems, Highland, MI | Water Pressure Problems in Highland, MI | Free Quote Referrals |
 | /services/water-softener-and-filtration | Water Softener & Filtration Systems, Highland, MI | Water Softener & Filtration Systems in Highland, MI | Free Quote Referrals |
 | /services/well-pump-and-pressure-tank | Well Pump & Pressure Tank Services, Highland, MI | Well Pump & Pressure Tank Services in Highland, MI | Free Quote Referrals |
-| /terms | Terms of use | Terms of Use | Pro Plumber Highland, MI |
+| /terms | Terms of use | Terms of Use | Pro Plumbers Highland |
