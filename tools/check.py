@@ -82,6 +82,18 @@ for f in html_files:
         errors.append(f"{rel}: Google-supported PPM favicon link missing")
     if '<link rel="manifest" href="/site.webmanifest">' not in text:
         errors.append(f"{rel}: webmanifest link missing")
+    # Navigation dropdowns on every page (Services/Service Areas/Resources/About)
+    if text.count('class="dropdown') != 4:
+        errors.append(f"{rel}: expected 4 nav dropdowns, found {text.count(chr(34)+'dropdown')}")
+    if 'id="nav-toggle"' not in text:
+        errors.append(f"{rel}: mobile nav toggle missing")
+    # Visible breadcrumbs + BreadcrumbList schema on every page except
+    # homepage and 404 (neither has a parent trail).
+    if rel not in ("index.html", "404.html"):
+        if 'class="breadcrumbs' not in text:
+            errors.append(f"{rel}: visible breadcrumbs missing")
+        if '"BreadcrumbList"' not in text:
+            errors.append(f"{rel}: BreadcrumbList schema missing")
     for href in re.findall(r'href="(/[^"#]*)"', text):
         href_path = href.split("?", 1)[0]  # strip cache-busting query
         if href_path.startswith("/assets/") or href_path in ("/favicon.svg","/favicon.ppm","/site.webmanifest"):

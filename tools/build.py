@@ -7,7 +7,7 @@ BASE = "https://plumbinghighland.com"
 # Cache-busting version for CSS/JS URLs. BUMP THIS on every style.css/site.js
 # change, otherwise returning visitors keep the old cached assets with new HTML
 # (unstyled sections, double-numbered timelines). See README.
-ASSET_VERSION = "20261231a"
+ASSET_VERSION = "20270101a"
 BRAND = "Pro Plumbers Highland"
 PHONE = "(248) 607-7949"; TEL = "tel:+12486077949"
 DISCLOSURE = "Pro Plumbers Highland is a free referral service and connection service, with no cost to call. Independent contractors perform and manage all plumbing work. Verify licence, insurance and permit plans before hiring."
@@ -201,13 +201,32 @@ def schema_graph(path,title,desc,extra=None,faqs=None,crumbs=None):
         g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]})
     return json.dumps({"@context":"https://schema.org","@graph":g},indent=1)
 
-NAV=[("Services","/services"),("Service Areas","/service-areas"),("Resources","/resources"),("Hiring Guide","/hiring-guide"),("About","/about"),("Contact","/contact")]
 def header():
-    links="".join(f'<a href="{u}">{n}</a>' for n,u in NAV)
+    # Hover/focus dropdowns: Services (all 21), Service Areas (Highland + 9
+    # towns), Resources (7 guides + hiring guide + FAQs), About (policies).
+    svc="".join('<li><a href="/services/%s">%s</a></li>' % (x["slug"],esc(x["name"])) for x in SERVICES)
+    areas='<li><a href="/">Plumber in Highland, MI</a></li>'+"".join(
+        '<li><a href="/service-areas/%s">Plumber in %s, MI</a></li>' % (l["slug"],esc(l["name"])) for l in LOCATIONS)
+    guides="".join('<li><a href="/resources/%s">%s</a></li>' % (g[0],esc(g[1])) for g in GUIDES)
+    def drop(label,url,items,cls=""):
+        return ('<div class="nav-item has-drop"><a class="nav-link" href="%s" aria-haspopup="true">%s'
+                '<span class="caret" aria-hidden="true"></span></a>'
+                '<div class="dropdown %s"><ul>%s</ul></div></div>' % (url,label,cls,items))
+    links=(drop("Services","/services",svc,"dropdown-wide")
+      +drop("Service Areas","/service-areas",areas)
+      +drop("Resources","/resources",guides+'<li><a href="/hiring-guide">Hiring guide</a></li><li><a href="/faq">FAQs</a></li>')
+      +'<div class="nav-item"><a class="nav-link" href="/hiring-guide">Hiring Guide</a></div>'
+      +drop("About","/about",'<li><a href="/about">About this service</a></li><li><a href="/faq">FAQs</a></li>'
+            '<li><a href="/editorial-policy">Editorial policy</a></li>'
+            '<li><a href="/review-testimonial-policy">Review &amp; testimonial policy</a></li>'
+            '<li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/terms">Terms</a></li>'
+            '<li><a href="/disclaimer">Disclaimer</a></li>')
+      +'<div class="nav-item"><a class="nav-link" href="/contact">Contact</a></div>')
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-in">
 <a class="brand" href="/" aria-label="Pro Plumbers Highland home"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#f97316"/><path fill-rule="evenodd" fill="#fff" d="M14 38V10h12a9 9 0 0 1 0 18h-6v10zM20 15.5h5a3.5 3.5 0 0 1 0 7h-5z"/><circle cx="34" cy="34" r="3.2" fill="#0a2540"/></svg><span>Pro Plumbers <strong>Highland</strong><small>Free referral service</small></span></a>
-<nav aria-label="Main navigation">{links}</nav>
+<button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main navigation" id="main-nav">{links}</nav>
 <a class="btn btn-call" href="{TEL}">Call {PHONE}</a>
 </div></header>'''
 def footer():
@@ -527,6 +546,38 @@ h2{letter-spacing:-.01em}
  .page-hero{padding:42px 0 48px}
 }
 @media(prefers-reduced-motion:reduce){.link-cloud a,.side-links a{transition:none}}
+/* main navigation dropdowns (hover + keyboard focus) */
+nav[aria-label='Main navigation']{align-items:center}
+.nav-item{position:relative}
+.nav-link{display:inline-flex;align-items:center;gap:5px;padding:10px 2px}
+.caret{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #ffb27a;transition:transform .15s ease}
+.has-drop:hover .caret,.has-drop:focus-within .caret{transform:rotate(180deg)}
+.dropdown{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:280px;background:#fff;border-radius:14px;box-shadow:0 24px 54px rgba(4,20,38,.32);padding:10px;opacity:0;visibility:hidden;transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:70}
+.dropdown::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.has-drop:hover .dropdown,.has-drop:focus-within .dropdown{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dropdown ul{list-style:none;margin:0;padding:0}
+.dropdown a{display:block;color:var(--navy)!important;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:9px;line-height:1.35}
+.dropdown a:hover,.dropdown a:focus-visible{background:#eef3f8;color:var(--copper)!important}
+.dropdown-wide{min-width:640px}
+.dropdown-wide ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px}
+.nav-toggle{display:none;background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:10px;padding:9px 10px;cursor:pointer;margin-left:auto}
+.nav-toggle span{display:block;width:22px;height:3px;background:#fff;border-radius:2px;margin:4px 0}
+@media(max-width:1100px){.dropdown-wide{min-width:520px}.dropdown-wide ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+ .nav-toggle{display:block}
+ .btn-call{margin-left:0}
+ nav[aria-label='Main navigation']{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 18px;max-height:calc(100vh - 70px);overflow-y:auto;box-shadow:0 24px 40px rgba(4,20,38,.35)}
+ .site-header.nav-open nav[aria-label='Main navigation']{display:flex}
+ .nav-link{display:flex;width:100%;padding:12px 2px;font-size:1.05rem}
+ .dropdown{position:static;transform:none;opacity:1;visibility:visible;min-width:0;background:rgba(255,255,255,.06);box-shadow:none;padding:4px 0 10px 14px;border-radius:10px;margin-bottom:6px}
+ .dropdown::before{display:none}
+ .dropdown a{color:#dbe8f5!important;padding:6px 10px;font-size:.94rem}
+ .dropdown-wide{min-width:0}
+ .dropdown-wide ul{grid-template-columns:1fr 1fr}
+ .caret{display:none}
+}
+@media(max-width:640px){.dropdown-wide ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dropdown,.caret{transition:none}}
 
 """
 JS=r"""
@@ -534,6 +585,13 @@ JS=r"""
 // While empty, the form must NOT fake success; it directs people to call instead.
 const LEAD_FORM_ENDPOINT = "";
 document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.getElementById('nav-toggle');
+  if(toggle){toggle.addEventListener('click',()=>{
+    const header=toggle.closest('.site-header');
+    const open=header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });}
   const form=document.getElementById('lead-form');
   if(form){form.addEventListener('submit',async(e)=>{e.preventDefault();
     const status=document.getElementById('form-status');
