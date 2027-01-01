@@ -3,6 +3,13 @@
 // While empty, the form must NOT fake success; it directs people to call instead.
 const LEAD_FORM_ENDPOINT = "";
 document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.getElementById('nav-toggle');
+  if(toggle){toggle.addEventListener('click',()=>{
+    const header=toggle.closest('.site-header');
+    const open=header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });}
   const form=document.getElementById('lead-form');
   if(form){form.addEventListener('submit',async(e)=>{e.preventDefault();
     const status=document.getElementById('form-status');
